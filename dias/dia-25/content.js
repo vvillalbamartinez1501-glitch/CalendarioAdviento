@@ -119,7 +119,7 @@ window.DIA25_CONTENT = {
         ariaLabel: "Amistad",
         items: [
           { date: "2020", dateColor: "date-blue", number: "01", category: "La cuarentena y nosotros", categoryColor: "head-blue", title: "A distancia desde hace más de lo que pensamos", paragraphs: ["Comenzamos a ser amigos realmente en la ESO, teníamos un grupo (de mierda) en común y nos tocó vivir época de cuarentena.", "Quién nos iba a decir en aquellos tiempos que usábamos mascarillas y teníamos que estar siempre tan lejos, que en un futuro querríamos estar tan cerca pero seguir sin poder."], image: "../../assets/images/old_wrapped.jpg", imageAlt: "Recuerdo antiguo de nuestra historia" },
-          { date: "2022", dateColor: "date-pink", number: "02", category: "Todo empezó", categoryColor: "head-pink", title: "La primera página de lo nuestro", paragraphs: ["Ese primer momento en que algo hizo clic y empezó una historia que no sabíamos cuánto íbamos a querer."], image: "../../assets/images/nosotros02.jpg", imageAlt: "El comienzo de nuestra historia" }
+          { date: "2022", dateColor: "date-pink", number: "02", category: "Amigos cercanos", categoryColor: "head-pink", title: "La primera página de lo nuestro", paragraphs: ["Ese primer momento en que algo hizo clic y empezó una historia que no sabíamos cuánto íbamos a querer."], image: "../../assets/images/nosotros02.jpg", imageAlt: "El comienzo de nuestra historia" }
         ]
       },
       {

@@ -1,9 +1,28 @@
-const DEBUG_UNLOCK_ALL = true; // true = desbloquea las 24 constelaciones como disponibles
-const DEBUG_DAY_25 = true;     // true = agranda el Sol y lo activa como Día 25 disponible
+// Para simular una fecha, activa DEBUG_MODE y cambia DEBUG_DATE (YYYY-MM-DD).
+const DEBUG_MODE = true;
+const DEBUG_DATE = "2026-12-10";
+const DEBUG_UNLOCK_ALL = true;
+const DEBUG_DAY_25 = true;
 const ORBIT_SPEED_MULTIPLIER = 0.5; // < 1 ralentiza las órbitas; > 1 las acelera
 
 const OPENED_STORAGE_KEY = "nuestro-adviento-dias-abiertos";
 const SVG_NS = "http://www.w3.org/2000/svg";
+
+function getCurrentDate() {
+  if (!DEBUG_MODE) return new Date();
+
+  const [year, month, day] = DEBUG_DATE.split("-").map(Number);
+  const simulatedDate = new Date(year, month - 1, day);
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(DEBUG_DATE)
+    || simulatedDate.getFullYear() !== year
+    || simulatedDate.getMonth() !== month - 1
+    || simulatedDate.getDate() !== day
+  ) {
+    throw new RangeError(`La fecha de debug "${DEBUG_DATE}" debe tener el formato YYYY-MM-DD y ser válida.`);
+  }
+  return simulatedDate;
+}
 
 const CONSTELLATIONS = [
   { day: 1, name: "Osa Mayor", x: 22, y: 13, points: [[10, 28], [29, 34], [42, 47], [56, 55], [69, 43], [82, 31], [87, 57]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]] },
@@ -68,14 +87,14 @@ function getOpenedDays() {
 
 let openedDays = getOpenedDays();
 
-function isDayUnlocked(day, now = new Date()) {
+function isDayUnlocked(day, now = getCurrentDate()) {
   if (day === DAY_25.day) {
-    return DEBUG_DAY_25 || (now.getMonth() === 11 && now.getDate() >= 25);
+    return (DEBUG_MODE && DEBUG_DAY_25) || (now.getMonth() === 11 && now.getDate() >= 25);
   }
-  return DEBUG_UNLOCK_ALL || (now.getMonth() === 11 && now.getDate() >= day);
+  return (DEBUG_MODE && DEBUG_UNLOCK_ALL) || (now.getMonth() === 11 && now.getDate() >= day);
 }
 
-function getUnlockDate(day, now = new Date()) {
+function getUnlockDate(day, now = getCurrentDate()) {
   const isDecemberBeforeUnlock = now.getMonth() === 11 && now.getDate() < day;
   const year = isDecemberBeforeUnlock ? now.getFullYear() : now.getFullYear() + 1;
   return new Date(year, 11, day);
@@ -117,6 +136,11 @@ function openDay(day) {
       return;
     }
     renderCalendar();
+  }
+  try {
+    sessionStorage.setItem("nuestro-adviento-transicion-llegada", "true");
+  } catch (error) {
+    console.error("No se pudo preparar la transición de llegada.", error);
   }
   window.location.href = day.url || `dias/dia-${String(day.day).padStart(2, "0")}/index.html`;
 }
