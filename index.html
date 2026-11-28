@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+  <script src="effects.js" defer></script>
   <link rel="icon" type="image/jpeg" href="assets/images/jackysallyheart.jpg">
   <script src="assets/js/tracker.js" defer></script>
 </head>
@@ -51,6 +52,34 @@
       </div>
       <div class="panorama-scroll" tabindex="0" aria-label="Bóveda celeste. Desplázate horizontalmente para explorar las constelaciones.">
         <div class="celestial-map" id="celestial-map" aria-label="Mapa panorámico de 24 constelaciones">
+          <svg class="celestial-grid" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+            <g class="celestial-grid__meridians">
+              <ellipse cx="500" cy="500" rx="110" ry="620" />
+              <ellipse cx="500" cy="500" rx="230" ry="620" />
+              <ellipse cx="500" cy="500" rx="350" ry="620" />
+              <ellipse cx="500" cy="500" rx="470" ry="620" />
+              <line x1="500" y1="0" x2="500" y2="1000" />
+            </g>
+            <g class="celestial-grid__parallels">
+              <path d="M0 130 Q500 60 1000 130" />
+              <path d="M0 300 Q500 250 1000 300" />
+              <path d="M0 690 Q500 740 1000 690" />
+              <path d="M0 860 Q500 930 1000 860" />
+            </g>
+            <line class="celestial-grid__equator" x1="0" y1="497" x2="1000" y2="497" />
+            <path class="celestial-grid__ecliptic" d="M0 640 C250 470 750 330 1000 360" />
+          </svg>
+          <svg class="compass-rose" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="compass-rose__ring" cx="50" cy="50" r="38" />
+            <circle class="compass-rose__ring compass-rose__ring--inner" cx="50" cy="50" r="27" />
+            <path class="compass-rose__minor" d="M50 50L59 41L50 50L59 59L50 50L41 59L50 50L41 41Z" />
+            <path class="compass-rose__arm" d="M50 8L55 45L50 50L45 45Z" />
+            <path class="compass-rose__arm compass-rose__arm--dim" d="M50 92L55 55L50 50L45 55Z" />
+            <path class="compass-rose__arm compass-rose__arm--dim" d="M8 50L45 45L50 50L45 55Z" />
+            <path class="compass-rose__arm compass-rose__arm--dim" d="M92 50L55 45L50 50L55 55Z" />
+            <circle class="compass-rose__core" cx="50" cy="50" r="2.4" />
+            <text x="50" y="6" text-anchor="middle">N</text>
+          </svg>
           <div class="horizon horizon--north" aria-hidden="true">NORTE</div>
           <div class="horizon horizon--equator" aria-hidden="true">ECUADOR CELESTE</div>
           <div class="horizon horizon--south" aria-hidden="true">SUR</div>
