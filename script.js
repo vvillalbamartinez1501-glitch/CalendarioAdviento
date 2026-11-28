@@ -53,15 +53,15 @@ const CONSTELLATIONS = [
 
 const DAY_25 = { day: 25, name: "El Sol", url: "dias/dia-25/index.html" };
 const PLANETS = [
-  { type: "mercury", size: 7, width: 32, height: 34, duration: 6, angle: 0 },
-  { type: "venus", size: 10, width: 39, height: 40, duration: 9, angle: 42 },
-  { type: "earth", size: 12, width: 46, height: 46, duration: 12, angle: 83 },
-  { type: "mars", size: 9, width: 53, height: 52, duration: 18, angle: 126 },
-  { type: "jupiter", size: 27, width: 60, height: 58, duration: 30, angle: 169 },
-  { type: "saturn", size: 23, width: 67, height: 64, duration: 42, angle: 211 },
-  { type: "uranus", size: 16, width: 74, height: 70, duration: 58, angle: 253 },
-  { type: "neptune", size: 16, width: 81, height: 76, duration: 74, angle: 300 },
-  { type: "pluto", size: 6, width: 88, height: 82, duration: 90, angle: 340 }
+  { type: "mercury", size: 9, width: 32, height: 34, duration: 6, angle: 0 },
+  { type: "venus", size: 13, width: 39, height: 40, duration: 9, angle: 42 },
+  { type: "earth", size: 14, width: 46, height: 46, duration: 12, angle: 83 },
+  { type: "mars", size: 11, width: 53, height: 52, duration: 18, angle: 126 },
+  { type: "jupiter", size: 34, width: 60, height: 58, duration: 30, angle: 169 },
+  { type: "saturn", size: 28, width: 67, height: 64, duration: 42, angle: 211 },
+  { type: "uranus", size: 19, width: 74, height: 70, duration: 58, angle: 253 },
+  { type: "neptune", size: 18, width: 81, height: 76, duration: 74, angle: 300 },
+  { type: "pluto", size: 7, width: 88, height: 82, duration: 90, angle: 340 }
 ];
 const constellationNodes = document.querySelector("#constellation-nodes");
 const planetOrbits = document.querySelector("#planet-orbits");
@@ -151,7 +151,7 @@ function createConstellationArt(constellation) {
   svg.setAttribute("viewBox", "0 0 100 100");
   svg.setAttribute("aria-hidden", "true");
 
-  constellation.lines.forEach(([start, end]) => {
+  constellation.lines.forEach(([start, end], lineIndex) => {
     const [x1, y1] = constellation.points[start];
     const [x2, y2] = constellation.points[end];
     const line = document.createElementNS(SVG_NS, "line");
@@ -160,16 +160,43 @@ function createConstellationArt(constellation) {
     line.setAttribute("y1", String(y1));
     line.setAttribute("x2", String(x2));
     line.setAttribute("y2", String(y2));
+    line.setAttribute("pathLength", "1");
+    line.style.setProperty("--line-delay", `${lineIndex * 0.09}s`);
     svg.append(line);
   });
 
   constellation.points.forEach(([cx, cy], index) => {
+    const isBright = index === constellation.bright;
+    const twinkleDelay = `${(-Math.random() * 5).toFixed(2)}s`;
+    const twinkleTime = `${(2.4 + Math.random() * 3.2).toFixed(2)}s`;
+
+    const halo = document.createElementNS(SVG_NS, "circle");
+    halo.classList.add("constellation-halo");
+    if (isBright) halo.classList.add("constellation-halo--bright");
+    halo.setAttribute("cx", String(cx));
+    halo.setAttribute("cy", String(cy));
+    halo.setAttribute("r", isBright ? "8" : "4.6");
+    halo.style.setProperty("--twinkle-delay", twinkleDelay);
+    halo.style.setProperty("--twinkle-time", twinkleTime);
+    svg.append(halo);
+
+    if (isBright) {
+      const sparkle = document.createElementNS(SVG_NS, "path");
+      sparkle.classList.add("constellation-sparkle");
+      sparkle.setAttribute("d", `M${cx} ${cy - 9}L${cx + 1.1} ${cy - 1.1}L${cx + 9} ${cy}L${cx + 1.1} ${cy + 1.1}L${cx} ${cy + 9}L${cx - 1.1} ${cy + 1.1}L${cx - 9} ${cy}L${cx - 1.1} ${cy - 1.1}Z`);
+      sparkle.style.setProperty("--twinkle-delay", twinkleDelay);
+      sparkle.style.setProperty("--twinkle-time", twinkleTime);
+      svg.append(sparkle);
+    }
+
     const star = document.createElementNS(SVG_NS, "circle");
     star.classList.add("constellation-star");
-    if (index === constellation.bright) star.classList.add("constellation-star--bright");
+    if (isBright) star.classList.add("constellation-star--bright");
     star.setAttribute("cx", String(cx));
     star.setAttribute("cy", String(cy));
-    star.setAttribute("r", index === constellation.bright ? "2.7" : "1.8");
+    star.setAttribute("r", isBright ? "2.7" : "1.8");
+    star.style.setProperty("--twinkle-delay", twinkleDelay);
+    star.style.setProperty("--twinkle-time", twinkleTime);
     svg.append(star);
   });
   return svg;
@@ -184,6 +211,7 @@ function createConstellationNode(constellation) {
   node.className = `constellation-node constellation-node--${state.toLowerCase()}`;
   node.style.left = `${constellation.x}%`;
   node.style.top = `${constellation.y}%`;
+  node.style.setProperty("--node-delay", `${(constellation.day * 0.06).toFixed(2)}s`);
   node.setAttribute("aria-label", `Día ${String(constellation.day).padStart(2, "0")}: ${constellation.name}, ${state}${unlocked ? "" : `, se desbloquea el ${constellation.day} de diciembre`}`);
 
   const number = document.createElement("span");
@@ -229,9 +257,28 @@ function renderPlanets() {
     const body = document.createElement("span");
     body.className = `planet planet--${planet.type}`;
     body.style.setProperty("--planet-size", `${planet.size}px`);
+    const hasRing = planet.type === "saturn" || planet.type === "uranus";
+    if (hasRing) {
+      const ringBack = document.createElement("span");
+      ringBack.className = "planet__ring planet__ring--back";
+      body.append(ringBack);
+    }
     const surface = document.createElement("i");
+    const shade = document.createElement("span");
+    shade.className = "planet__shade";
+    surface.append(shade);
     body.append(surface);
-    if (planet.type === "earth") body.append(document.createElement("b"));
+    if (hasRing) {
+      const ringFront = document.createElement("span");
+      ringFront.className = "planet__ring planet__ring--front";
+      body.append(ringFront);
+    }
+    if (planet.type === "earth") {
+      const moonOrbit = document.createElement("span");
+      moonOrbit.className = "planet__moon-orbit";
+      moonOrbit.append(document.createElement("b"));
+      body.append(moonOrbit);
+    }
 
     motion.append(body);
     orbit.append(motion);
