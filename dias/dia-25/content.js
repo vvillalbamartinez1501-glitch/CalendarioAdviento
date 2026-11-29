@@ -127,8 +127,8 @@ window.DIA25_CONTENT = {
         title: "Nuestra historia",
         ariaLabel: "Nuestra historia",
         items: [
-          { date: "2022", dateColor: "date-green", number: "03", category: "Casilla de salida", categoryColor: "head-green", title: "Salir a descubrir el mundo", paragraphs: ["Un paseo, una conversación que se alargó y esa sensación de que cualquier lugar es el indicado si vamos juntos."], image: "../../assets/images/nosotros03.jpg", imageAlt: "Un plan para descubrir juntos" },
-          { date: "16-03-2022", dateColor: "date-blue", number: "04", category: "Primer beso", categoryColor: "head-blue", title: "Perder el paraguas en el bus", paragraphs: ["Un viaje en el que perdí poco y gané mucho, un primer beso torpe en el bus, recuerdo a atesorar."], image: "../../assets/images/almagro.png", imageAlt: "Teatro Almagro" },
+          { date: "2022", dateColor: "date-green", number: "03", category: "Casilla de salida", categoryColor: "head-green", title: "Una pregunta durante el recreo", paragraphs: ["Al serl amigos, eventualmente apareció una conexión, un entendimiento mutúo que iba creciendo con el tiempo. Preguntar si me gustaban las mujeres de camino a la papelera, darnos abrazos más largos de lo normal en instituto, todos los pequeños detalles de una hitoria que estaba comenzando. <br> Fueron todos momentos que realmente aprecié y extraño, no los cambiaría por nada."], image: "../../assets/images/nosotros03.jpg", imageAlt: "Un plan para descubrir juntos" },
+          { date: "16-03-2022", dateColor: "date-blue", number: "04", category: "Primer beso", categoryColor: "head-blue", title: "Perder el paraguas en el bus", paragraphs: ["Un viaje en el que perdí poco y gané mucho, un primer beso torpe en el bus, recuerdo a atesorar.<br> No tengo ni idea de que iba el teatro que vimos la verdad, solo estaba feliz de estar a tu lado."], image: "../../assets/images/almagro.png", imageAlt: "Teatro Almagro" },
           { date: "2022-2023", dateColor: "date-blue", number: "04", category: "Querer y querenos", categoryColor: "head-blue", title: "Dos niños que se amaban", paragraphs: ["Siendo muy pequeños, pudimos vivir momentos preciosos juntos, aprender el uno del otro y aprecié que tu compañía era la que más disfrutaba."], image: "../../assets/images/nosotros01.jpg", imageAlt: "Un momento feliz compartido" },
           { date: "19-dic", dateColor: "date-blue", number: "05", category: "Lo efímero de la trinquilidad", categoryColor: "head-blue", title: "La calma antes de la tormenta", paragraphs: ["De un momento a otro, por haber estado sentados en un banco, las cosas se torcieron tanto que mi vida no vovió a ser la misma, pero por lo menos seguías en ella.<br> Todo lo malo era menos malo porque estaba a tu lado, pero las cosas se volvieron más difíciles, pero nos teníamos el uno al otro"]  },
           { date: "08-mar", dateColor: "date-red", number: "06", category: "Un final amargo", categoryColor: "head-white", title: "La tormenta después de la calma", paragraphs: ["Al final, llego lo inevitable, todo lo que podía salir mal salió mal. <br> Nunca podré lamentar algo tanto como lamento lo que pasó, y aunque me arrepienta de todo lo que hubimos de sufrir, desconozco que cualquier desenlace alternativo que podría haber tenido. <br> Espero que nunca tengamos que pasar por nada parecido, ni que nada nos separe de forma tan secante"]  }
@@ -179,11 +179,11 @@ window.DIA25_CONTENT = {
     badge: "DÍA 25 · CON AMOR",
     header: "PARA MI PERSONA FAVORITA",
     paragraphs: [
-      "Mi amor:",
-      "Si pudiera guardar este año en una cajita, pondría ahí cada risa, cada abrazo y todos esos momentos sencillos <br> que se volvieron especiales solo porque los compartimos."
+      "Querida Esther:",
+      "Has llegado al final de este calendario de adviento, espero que te haya gustado y que recuerdes algún que otro de estos días com más cariño. <br> Puede que hubiera sido más fácil poder darte chocolates, squishies o simplemente pasar los días juntos, siendo claramente esto último lo que más me hubiera gustado, sin embargo teniendo en cuenta todas nuestras circunstancias dudo de cualquiera de estas posibilidades. <br> No puede haber adviento todos los meses del año, pero durante todos ellos te seguiré queriendo."
     ],
-    signoff: "Feliz Navidad. Te quiero con todo mi corazón.",
-    signature: "Siempre tuyo ♡"
+    signoff: "Feliz Navidad, y muchos besos. Te quiero con todo mi corazón.",
+    signature: "Viktor"
   },
 
   wishes: {
