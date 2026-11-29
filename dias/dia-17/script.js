@@ -19,7 +19,7 @@ const DIRECTIONS = [
   [0, -1],             [0, 1],
   [1, -1],  [1, 0],  [1, 1]
 ];
-const alphabet = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const gridElement = document.querySelector("#letter-grid");
 const wordListElement = document.querySelector("#word-list");
 const counterElement = document.querySelector("#counter");

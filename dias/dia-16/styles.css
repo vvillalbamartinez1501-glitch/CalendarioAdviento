@@ -208,6 +208,7 @@ button { color: inherit; }
 .victory-kicker { margin: 10px 0 4px; color: var(--rose); font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .victory-card h2 { margin: 0; font-size: clamp(1.35rem, 5vw, 1.8rem); line-height: 1.2; }
 .dedication { max-width: 420px; margin: 11px auto 17px; color: #404040; font-size: .82rem; line-height: 1.65; }
+.victory-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .victory-popup {
   position: relative;
   width: min(440px, calc(100% - 32px));
@@ -252,7 +253,29 @@ button { color: inherit; }
   transition: color .18s ease, background .18s ease;
 }
 .restart-button:hover { color: var(--paper); background: var(--rose); }
-.next-level-link { display: inline-flex; align-items: center; justify-content: center; margin: 0 8px 8px; text-decoration: none; }
+.next-level-link {
+  display: inline-flex;
+  width: min(100%, 340px);
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 11px 20px;
+  border-color: var(--rose);
+  border-radius: 12px;
+  color: var(--paper);
+  background: var(--rose);
+  box-shadow: 0 5px 14px rgb(225 29 72 / 22%);
+  font-size: .88rem;
+  text-decoration: none;
+  transition: color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.next-level-link:hover {
+  color: var(--paper);
+  background: #be123c;
+  box-shadow: 0 7px 18px rgb(225 29 72 / 30%);
+  transform: translateY(-2px);
+}
 .celebration { position: fixed; z-index: 5; inset: 0; overflow: hidden; pointer-events: none; }
 .celebration-item { position: absolute; top: -36px; color: var(--rose); animation: celebration-fall linear forwards; }
 .celebration-item--gold { color: var(--gold); }
