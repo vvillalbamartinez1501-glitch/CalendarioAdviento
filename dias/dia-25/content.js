@@ -119,7 +119,7 @@ window.DIA25_CONTENT = {
         ariaLabel: "Amistad",
         items: [
           { date: "2020", dateColor: "date-blue", number: "01", category: "La cuarentena y nosotros", categoryColor: "head-blue", title: "A distancia desde hace más de lo que pensamos", paragraphs: ["Comenzamos a ser amigos realmente en la ESO, teníamos un grupo (de mierda) en común y nos tocó vivir época de cuarentena.", "Quién nos iba a decir en aquellos tiempos que usábamos mascarillas y teníamos que estar siempre tan lejos, que en un futuro querríamos estar tan cerca pero seguir sin poder."], image: "../../assets/images/old_wrapped.jpg", imageAlt: "Recuerdo antiguo de nuestra historia" },
-          { date: "2022", dateColor: "date-pink", number: "02", category: "Amigos cercanos", categoryColor: "head-pink", title: "Una historia por comenzar", paragraphs: ["De entre todo el grupo comenzar a buscarnos más el uno al otro de forma inconsciente, caernos bien desde el primer momento."], image: "../../assets/images/nosotros02.jpg", imageAlt: "El comienzo de nuestra historia" }
+          { date: "2022", dateColor: "date-pink", number: "02", category: "Amigos cercanos", categoryColor: "head-pink", title: "Una historia por comenzar", paragraphs: ["De entre todo el grupo comenzar a buscarnos más el uno al otro de forma inconsciente o tal vez no tanto, caernos bien desde el primer momento. <br> Porque descubrir poco a poco todo lo que teníamos en común fue un camino que volvería a recorrer."], image: "../../assets/images/nosotros02.jpg", imageAlt: "El comienzo de nuestra historia" }
         ]
       },
       {
@@ -129,9 +129,9 @@ window.DIA25_CONTENT = {
         items: [
           { date: "2022", dateColor: "date-green", number: "03", category: "Casilla de salida", categoryColor: "head-green", title: "Una pregunta durante el recreo", paragraphs: ["Al serl amigos, eventualmente apareció una conexión, un entendimiento mutúo que iba creciendo con el tiempo. Preguntar si me gustaban las mujeres de camino a la papelera, darnos abrazos más largos de lo normal en instituto, todos los pequeños detalles de una hitoria que estaba comenzando. <br> Fueron todos momentos que realmente aprecié y extraño, no los cambiaría por nada."], image: "../../assets/images/nosotros03.jpg", imageAlt: "Un plan para descubrir juntos" },
           { date: "16-03-2022", dateColor: "date-blue", number: "04", category: "Primer beso", categoryColor: "head-blue", title: "Perder el paraguas en el bus", paragraphs: ["Un viaje en el que perdí poco y gané mucho, un primer beso torpe en el bus, recuerdo a atesorar.<br> No tengo ni idea de que iba el teatro que vimos la verdad, solo estaba feliz de estar a tu lado."], image: "../../assets/images/almagro.png", imageAlt: "Teatro Almagro" },
-          { date: "2022-2023", dateColor: "date-blue", number: "04", category: "Querer y querenos", categoryColor: "head-blue", title: "Dos niños que se amaban", paragraphs: ["Siendo muy pequeños, pudimos vivir momentos preciosos juntos, aprender el uno del otro y aprecié que tu compañía era la que más disfrutaba."], image: "../../assets/images/nosotros01.jpg", imageAlt: "Un momento feliz compartido" },
-          { date: "19-dic", dateColor: "date-blue", number: "05", category: "Lo efímero de la trinquilidad", categoryColor: "head-blue", title: "La calma antes de la tormenta", paragraphs: ["De un momento a otro, por haber estado sentados en un banco, las cosas se torcieron tanto que mi vida no vovió a ser la misma, pero por lo menos seguías en ella.<br> Todo lo malo era menos malo porque estaba a tu lado, pero las cosas se volvieron más difíciles, pero nos teníamos el uno al otro"]  },
-          { date: "08-mar", dateColor: "date-red", number: "06", category: "Un final amargo", categoryColor: "head-white", title: "La tormenta después de la calma", paragraphs: ["Al final, llego lo inevitable, todo lo que podía salir mal salió mal. <br> Nunca podré lamentar algo tanto como lamento lo que pasó, y aunque me arrepienta de todo lo que hubimos de sufrir, desconozco que cualquier desenlace alternativo que podría haber tenido. <br> Espero que nunca tengamos que pasar por nada parecido, ni que nada nos separe de forma tan secante"]  }
+          { date: "2022-2023", dateColor: "date-blue", number: "04", category: "Querer y querenos", categoryColor: "head-blue", title: "Dos niños que se amaban", paragraphs: ["Siendo muy pequeños, pudimos vivir momentos preciosos juntos, aprender el uno del otro y aprecié que tu compañía, era la que más disfrutaba. <br> Vueltas por el centro comercial o por el pueblo, hablando de cualquier cosa, porque cualquier cosa bastaba si era contigo."], image: "../../assets/images/nosotros01.jpg", imageAlt: "Un momento feliz compartido" },
+          { date: "19-dic", dateColor: "date-blue", number: "05", category: "Lo efímero de la trinquilidad", categoryColor: "head-blue", title: "La calma antes de la tormenta", paragraphs: ["De un momento a otro, por haber estado sentados en un banco, las cosas se torcieron tanto que mi vida no vovió a ser la misma, pero por lo menos seguías en ella.<br> Todo lo malo era menos malo porque estaba a tu lado, las cosas se volvieron más difíciles, pero nos teníamos el uno al otro.<br> Tal vez sin aquello no hubiera salido del armario, las cosas definitivamente hubieran sido muy distintas, pero si pasar dicha tormenta iba a ser obligatorio para poder vivir todo lo que he vivido contigo, mi visa sería una tempestad eterna."]  },
+          { date: "08-mar", dateColor: "date-red", number: "06", category: "Un final amargo", categoryColor: "head-white", title: "La tormenta después de la calma", paragraphs: ["Al final, llego lo inevitable, todo lo que podía salir mal salió mal. <br> Nunca podré lamentar algo tanto como lamento lo que pasó, y aunque me arrepienta de todo lo que hubimos de sufrir, desconozco que cualquier desenlace alternativo que podría haber tenido. <br> Espero que nunca tengamos que pasar por nada parecido, ni que nada nos separe de forma tan secante, abrupta y dolorosa."]  }
         ]
       },
       {
@@ -182,15 +182,15 @@ window.DIA25_CONTENT = {
       "Querida Esther:",
       "Has llegado al final de este calendario de adviento, espero que te haya gustado y que recuerdes algún que otro de estos días com más cariño. <br> Puede que hubiera sido más fácil poder darte chocolates, squishies o simplemente pasar los días juntos, siendo claramente esto último lo que más me hubiera gustado, sin embargo teniendo en cuenta todas nuestras circunstancias dudo de cualquiera de estas posibilidades. <br> No puede haber adviento todos los meses del año, pero durante todos ellos te seguiré queriendo."
     ],
-    signoff: "Feliz Navidad, y muchos besos. Te quiero con todo mi corazón.",
-    signature: "Viktor"
+    signoff: "Feliz Navidad, y muchos besos. ",
+    signature: "Te quiero con todo mi corazón.<br>Viktor"
   },
 
   wishes: {
     eyebrow: "EL PRÓXIMO CAPÍTULO",
     heading: "Una cápsula de deseos",
-    copy: "Añade un deseo o plan para nuestro próximo año y pégalo en el tablero.",
-    placeholder: "Ej. Ver un atardecer juntos...",
+    copy: "Añade un deseo o plan para nuestro futuro y pégalo en el tablero.",
+    placeholder: "Ej. Ir a comer a...",
     boardLabel: "Deseos para el próximo año"
   },
 
