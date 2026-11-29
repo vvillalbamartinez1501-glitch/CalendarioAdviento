@@ -5,6 +5,8 @@ const tray = document.querySelector("#piece-tray");
 const boardStage = document.querySelector("#board-stage");
 const pieceLayer = document.querySelector("#piece-layer");
 const puzzleShell = document.querySelector(".puzzle-shell");
+const puzzleWorkspace = document.querySelector("#puzzle-workspace");
+const layoutToggle = document.querySelector("#layout-toggle");
 const progressCount = document.querySelector("#progress-count");
 const victoryCard = document.querySelector("#victory-card");
 const downloadButton = document.querySelector("#download-photo");
@@ -96,6 +98,14 @@ shuffledTargets.forEach((target) => {
   piece.addEventListener("pointerdown", startDrag);
 });
 
+layoutToggle.addEventListener("click", () => {
+  const isSideLayout = puzzleWorkspace.dataset.layout === "sides";
+  puzzleWorkspace.dataset.layout = isSideLayout ? "bottom" : "sides";
+  layoutToggle.textContent = isSideLayout
+    ? "Cambiar a piezas a los lados"
+    : "Cambiar a piezas abajo";
+});
+
 function startDrag(event) {
   event.preventDefault();
   if (activeDrag) return;
@@ -131,6 +141,7 @@ function startDrag(event) {
     scale,
     boardRect
   };
+  layoutToggle.disabled = true;
 
   piece.setPointerCapture?.(event.pointerId);
   source.setPointerCapture?.(event.pointerId);
@@ -193,6 +204,7 @@ function endDrag(event) {
     source.style.visibility = "";
   }
   activeDrag = null;
+  layoutToggle.disabled = false;
 }
 
 function createSnapFlare(clientX, clientY) {

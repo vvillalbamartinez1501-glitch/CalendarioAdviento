@@ -3,11 +3,8 @@ const yesButton = document.querySelector("#yes-button");
 const gameScreen = document.querySelector("#game-screen");
 const victoryScreen = document.querySelector("#victory-screen");
 const gameStatus = document.querySelector("#game-status");
-const closeButton = document.querySelector("#close-button");
 const minimizeButton = document.querySelector("#minimize-button");
 const windowContent = document.querySelector("#window-content");
-const retroAlert = document.querySelector("#retro-alert");
-const alertDismiss = document.querySelector("#alert-dismiss");
 const celebration = document.querySelector("#celebration");
 
 const escapeMessages = [
@@ -85,15 +82,6 @@ noButton.addEventListener("touchstart", moveNoButton, { passive: false });
 noButton.addEventListener("click", moveNoButton);
 noButton.addEventListener("focus", moveNoButton);
 yesButton.addEventListener("click", celebrate);
-
-closeButton.addEventListener("click", () => {
-  retroAlert.hidden = false;
-  alertDismiss.focus();
-});
-alertDismiss.addEventListener("click", () => {
-  retroAlert.hidden = true;
-  closeButton.focus();
-});
 
 minimizeButton.addEventListener("click", () => {
   isMinimized = !isMinimized;

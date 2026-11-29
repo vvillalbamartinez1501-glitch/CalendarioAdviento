@@ -5,15 +5,15 @@ const SPIRITS = {
     rareza: "MÍTICO",
     nivel: 1,
     imagen: "../../assets/images/espiritu-fortnite-ghost-cat.jpg",
-    descripcion: "Un gato fantasmal muy amigo de zero, te acompaña siempre, aun cuando no lo ves.",
-    bonus: "Bonificación en ronroneos y bolas de pelo."
+    descripcion: "Un gato fantasmal muy amigo de zero, te acompaña siempre, incluso cuando no lo ves.",
+    bonus: "Bonificación en ronrroneos y bolas de pelo."
   },
   esther: {
     nombre: "ESPÍRITU ESTHER",
-    rareza: "ESPECIAL",
+    rareza: "ULTRALEGENDARIO",
     nivel: 5,
     imagen: "../../assets/images/espiritu-fortnite-esther.jpg",
-    descripcion: "El espíritu más importante de la colección, la persona más importante de mi corazón",
+    descripcion: "El espíritu más importante de la colección, la persona más importante de mi corazón. Dicen que si no domas a todos los espíritus, se enfadará y te pedirá seguir jugando.",
     bonus: "Aporta muchísima felicidad al jugar juntos."
   },
   viktor: {
@@ -21,8 +21,8 @@ const SPIRITS = {
     rareza: "MÍTICO",
     nivel: 5,
     imagen: "../../assets/images/espiritu-fortnite-viktor.jpg",
-    descripcion: "Espíritu que siempre estará y que te quiere mucho. Ahora está cansado por haber estado haciendo este calendario y necesita mimos",
-    bonus: "Bonificación al jugar de noche y madrugada."
+    descripcion: "Espíritu que siempre estará y que te quiere mucho. Ahora está cansado por haber estado haciendo este calendario y necesita mimos y palabras amables",
+    bonus: "Bonificación al jugar de noche y madrugada, luego se queja."
   }
 };
 

@@ -259,6 +259,40 @@ h1 span { color: var(--gold); }
   to { transform: translate(var(--drift, 0px), calc(100vh + 48px)); }
 }
 
+.personal-note {
+  position: relative;
+  width: min(100%, 590px);
+  align-self: center;
+  margin: 0 auto 15px;
+  padding: 13px 24px 14px;
+  border: 1px solid rgba(214, 182, 109, .24);
+  border-radius: 2px 18px 2px 18px;
+  background: linear-gradient(120deg, rgba(16, 37, 31, .62), rgba(8, 13, 18, .48));
+  text-align: center;
+}
+
+.personal-note__ornament {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--gold);
+  font-size: .72rem;
+}
+
+.personal-note h2 {
+  margin: 0;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+.personal-note p {
+  margin: 5px 0 0;
+  color: var(--cream);
+  font-size: .72rem;
+  line-height: 1.55;
+}
+
 .page-footer {
   display: flex;
   align-items: center;
@@ -313,6 +347,13 @@ h1 span { color: var(--gold); }
 
   .motion-button { margin-top: 11px; }
 
+  .personal-note {
+    margin-bottom: 12px;
+    padding: 10px 15px 11px;
+  }
+
+  .personal-note p { font-size: .67rem; }
+
   .page-footer p { font-size: .65rem; }
 }
 
@@ -321,6 +362,7 @@ h1 span { color: var(--gold); }
   .day-label { margin-top: 0; margin-bottom: 5px; }
   .intro { margin-top: 4px; }
   .motion-button { margin-top: 8px; }
+  .personal-note { margin-bottom: 10px; padding-top: 9px; padding-bottom: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

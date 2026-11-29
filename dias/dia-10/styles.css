@@ -110,7 +110,21 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .download-button svg { width: 17px; height: 17px; fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.2; }
 
 .composer { z-index: 8; display: grid; height: 60px; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 5px; border-top: 1px solid rgba(11,20,26,.05); padding: 7px 8px; padding-bottom: max(7px, env(safe-area-inset-bottom)); background: #f0f2f5; }
-.sticker-toggle { display: grid; width: 40px; height: 40px; border: 0; border-radius: 50%; place-items: center; color: #54656f; background: transparent; cursor: pointer; }
+.sticker-toggle { position: relative; display: grid; width: 40px; height: 40px; border: 0; border-radius: 50%; place-items: center; color: #54656f; background: transparent; cursor: pointer; }
+.sticker-toggle::after {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid #f0f2f5;
+  border-radius: 50%;
+  background: #25d366;
+  content: "";
+  animation: hint-pulse 2.8s ease-in-out 1.2s 2;
+}
+.sticker-toggle.has-used::after { display: none; }
+.sticker-toggle[aria-expanded="true"]::after { display: none; }
 .sticker-toggle svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
 .message-form { display: grid; height: 44px; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; border-radius: 22px; background: #fff; }
 .message-form input { min-width: 0; height: 44px; border: 0; outline: 0; padding: 0 14px; color: #3b4a54; background: transparent; font-size: .78rem; }
@@ -135,6 +149,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .reveal.is-visible { opacity: 1; transform: translateY(0); transition: opacity .32s ease, transform .32s ease; }
 .new-message { animation: message-pop .28s ease both; }
 @keyframes message-pop { 0% { opacity: 0; transform: translateY(10px) scale(.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes hint-pulse {
+  0%, 70%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  20% { box-shadow: 0 0 0 4px rgba(37, 211, 102, .18); }
+}
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
 button:focus-visible, a:focus-visible, [contenteditable="true"]:focus-visible, .sticker:focus-visible { outline: 3px solid #60d5c1; outline-offset: 2px; }
 

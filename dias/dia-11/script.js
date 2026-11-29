@@ -19,6 +19,7 @@ const timerDisplay = document.querySelector("#timer");
 const resetButton = document.querySelector("#reset-button");
 const messageDisplay = document.querySelector("#game-message");
 const replayButton = document.querySelector("#replay-button");
+const hintButton = document.querySelector("#hint-button");
 const modeButton = document.querySelector("#mode-button");
 const modeLabel = document.querySelector("#mode-label");
 const victoryModal = document.querySelector("#victory-modal");
@@ -184,6 +185,27 @@ function toggleFlag(index) {
   renderBoard();
 }
 
+function revealHint() {
+  if (gameOver) return;
+  if (firstReveal) {
+    const safeIndex = Math.floor(Math.random() * cells.length);
+    placeMines(safeIndex);
+    startTimer();
+  }
+
+  const availableMines = cells.filter((cell) => cell.isMine && !cell.isFlagged);
+  if (availableMines.length === 0) {
+    setMessage("Ya has marcado todas las minas. ¡Sigue despejando el tablero! 🚩");
+    return;
+  }
+
+  const mine = availableMines[Math.floor(Math.random() * availableMines.length)];
+  mine.isFlagged = true;
+  updateCounters();
+  renderBoard();
+  setMessage("Pista: he marcado una mina por ti. 🚩");
+}
+
 function handleCellClick(index) {
   if (gameOver) return;
   if (flagMode && !cells[index].isOpen) {
@@ -287,7 +309,7 @@ function endGame(isWin) {
       if (cell.isMine) cell.isOpen = true;
     });
     setFace("💥");
-    setMessage("¡Ups! Pisaste un carbón navideño, pero mi amor por ti sigue intacto. ¡Inténtalo otra vez!", "loss");
+    setMessage("Uepa, pisaste una minita, pero no te preocupes, vuelve a intentarlo", "loss");
     replayButton.textContent = "¡Volver a jugar!";
     replayButton.classList.add("is-highlighted");
     renderBoard();
@@ -351,16 +373,12 @@ document.querySelectorAll(".difficulty-button").forEach((button) => {
 resetButton.addEventListener("click", resetGame);
 replayButton.addEventListener("click", resetGame);
 document.querySelector("#modal-replay-button").addEventListener("click", resetGame);
+hintButton.addEventListener("click", revealHint);
 modeButton.addEventListener("click", () => {
   flagMode = !flagMode;
   modeButton.setAttribute("aria-pressed", String(flagMode));
   modeLabel.textContent = flagMode ? "🚩 Bandera" : "🔍 Descubrir";
 });
-document.querySelector("#next-message").addEventListener("click", () => {
-  messageIndex = (messageIndex + 1) % loveMessages.length;
-  loveMessage.textContent = loveMessages[messageIndex];
-});
-document.querySelector("#close-modal").addEventListener("click", () => victoryModal.close());
 board.addEventListener("contextmenu", (event) => event.preventDefault());
 board.addEventListener("pointerdown", (event) => {
   if (event.button === 0 && event.target.closest(".cell") && !gameOver) setFace("😮");

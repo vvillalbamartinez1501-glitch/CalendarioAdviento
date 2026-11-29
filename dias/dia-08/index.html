@@ -19,20 +19,20 @@
   <main class="phone" aria-label="TikTok, Día 8">
     <section class="feed" id="feed" aria-label="Feed de vídeos">
       <!-- Si assets está en la raíz del proyecto, usa ../../assets/video/. Para usar una imagen, actualiza el src del <img> de respaldo y el poster del vídeo. -->
-      <article class="slide" data-slide="0" aria-label="Vídeo 1 de 4">
-        <video class="slide__video" src="../../assets/video/tiktok01.mp4" poster="../../assets/images/sticker02.jpeg" autoplay loop muted playsinline preload="metadata"></video>
+      <article class="slide" data-slide="0" data-username="the_game" data-avatar="../../assets/images/nosotros01.jpg" data-caption="Y además has perdido el juego ✨ Si no logras scrollear, click en el video y flecha para abajo o con el ratón" data-sound="te quiero muuuuuucho" data-likes="24800" data-comment-count="328" aria-label="Vídeo 1 de 4">
+        <video class="slide__video" src="../../assets/video/tiktok01.mp4" poster="../../assets/images/sticker02.jpeg" autoplay loop playsinline preload="metadata"></video>
         <img class="slide__image" src="../../assets/images/sticker02.jpeg" alt="Un recuerdo juntos" hidden>
       </article>
-      <article class="slide" data-slide="1" aria-label="Vídeo 2 de 4">
-        <video class="slide__video" src="../../assets/video/tiktok02.mp4" poster="../../assets/images/sticker01.jpeg" autoplay loop muted playsinline preload="metadata"></video>
+      <article class="slide" data-slide="1" data-username="unputorandomconautismosevero" data-avatar="../../assets/images/jackysallyheart.jpg" data-caption="Realmente necesario poner esto aqui, de nada🖤" data-sound="una autistada tuya" data-likes="1250" data-comment-count="47" aria-label="Vídeo 2 de 4">
+        <video class="slide__video" src="../../assets/video/tiktok02.mp4" poster="../../assets/images/sticker01.jpeg" autoplay loop playsinline preload="metadata"></video>
         <img class="slide__image" src="../../assets/images/sticker01.jpeg" alt="Una foto especial" hidden>
       </article>
-      <article class="slide" data-slide="2" aria-label="Vídeo 3 de 4">
-        <video class="slide__video" src="../../assets/video/tiktok03.mp4" poster="../../assets/images/jackysallyheart.jpg" autoplay loop muted playsinline preload="metadata"></video>
+      <article class="slide" data-slide="2" data-username="viva_el_doomscrolling" data-avatar="../../assets/images/lunallena.png" data-caption="¿Quieres vender tu coche? 🌙" data-sound="me voy a suicidar" data-likes="856" data-comment-count="21" aria-label="Vídeo 3 de 4">
+        <video class="slide__video" src="../../assets/video/tiktok03.mp4" poster="../../assets/images/jackysallyheart.jpg" autoplay loop playsinline preload="metadata"></video>
         <img class="slide__image" src="../../assets/images/jackysallyheart.jpg" alt="Otro momento para recordar" hidden>
       </article>
-      <article class="slide" data-slide="3" aria-label="Vídeo 4 de 4">
-        <video class="slide__video" src="../../assets/video/tiktok04.mp4" poster="../../assets/images/fondo-navideño-tiktok.jpg" autoplay loop muted playsinline preload="metadata"></video>
+      <article class="slide" data-slide="3" data-username="sorpresaaaa" data-avatar="../../assets/images/fondo-navideño-tiktok.jpg" data-caption="Un fondo de pantalla nuevo 🎄" data-sound="sonido original · diciembre juntos" data-likes="12400" data-comment-count="196" aria-label="Vídeo 4 de 4">
+        <video class="slide__video" src="../../assets/video/tiktok04.mp4" poster="../../assets/images/fondo-navideño-tiktok.jpg" autoplay loop playsinline preload="metadata"></video>
         <img class="slide__image" src="../../assets/images/fondo-navideño-tiktok.jpg" alt="Un fondo navideño para compartir" hidden>
       </article>
     </section>
@@ -53,17 +53,17 @@
     </button>
 
     <aside class="video-actions" aria-label="Acciones del vídeo">
-      <button class="action action--avatar" type="button" aria-label="Seguir a @nosotros">
-        <img src="../../assets/images/nosotros01.jpg" alt="">
+      <button class="action action--avatar" id="follow-button" type="button" aria-label="Seguir a @the_game" aria-pressed="false">
+        <img id="video-avatar" src="../../assets/images/nosotros01.jpg" alt="">
         <span class="follow-plus" aria-hidden="true">+</span>
       </button>
       <button class="action like-button" type="button" aria-label="Me gusta" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"></path></svg>
-        <span>24.8K</span>
+        <span id="like-count">24.8K</span>
       </button>
-      <button class="action" type="button" aria-label="Ver comentarios">
+      <button class="action comment-button" id="comment-button" type="button" aria-label="Ver comentarios">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.4 8.4 0 0 1-.9 3.8 8.6 8.6 0 0 1-7.7 4.7 8.4 8.4 0 0 1-3.8-.9L3 20l.9-5.1a8.4 8.4 0 0 1-.9-3.8 8.6 8.6 0 0 1 4.7-7.7 8.4 8.4 0 0 1 3.8-.9h.5a8.6 8.6 0 0 1 8 8v.5Z"></path></svg>
-        <span>328</span>
+        <span id="comment-count">328</span>
       </button>
       <button class="action save-button" type="button" aria-label="Guardar vídeo" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8h12v17l-6-4-6 4v-17Z"></path></svg>
@@ -73,14 +73,13 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5 20 11l-6 6"></path><path d="M20 11H9a5 5 0 0 0-5 5v3"></path></svg>
         <span>Compartir</span>
       </button>
-      <div class="record-disc" aria-label="Sonido original de @nosotros"><span class="record-note" aria-hidden="true">♪</span></div>
+      <button class="record-disc" id="sound-toggle" type="button" aria-label="Silenciar sonido" aria-pressed="true"><span class="record-note" aria-hidden="true">♪</span></button>
     </aside>
 
     <section class="video-caption" aria-label="Información del vídeo">
-      <h1>@the_game</h1>
-      <!-- EDITAR DESCRIPCIÓN DEL TIKTOK -->
-      <p>Y además has perdido el juego ✨</p>
-      <div class="sound-line"><span aria-hidden="true">♫</span> sonido original · te quiero muuuuuucho</div>
+      <h1 id="video-username">@the_game</h1>
+      <p id="video-description">Y además has perdido el juego ✨</p>
+      <div class="sound-line"><span aria-hidden="true">♫</span> <span id="video-sound">te quiero muuuuuucho</span></div>
     </section>
 
     <nav class="bottom-nav" aria-label="Navegación principal">
@@ -123,7 +122,7 @@
 
       <div class="conversation" id="conversation" aria-live="polite">
         <div class="message-group">
-          <span class="message-time">Hoy 10:08</span>
+          <span class="message-time">Hoy 11:34</span>
           <div class="shared-image-card">
             <!-- HUECO IMAGEN PARA COMPARTIR Y DESCARGAR -->
             <img class="shared-image" id="shared-image" src="../../assets/video/fondo-tiktok.jpg" data-fallback="../../assets/images/fondo-navideño-tiktok.jpg" alt="Fondo navideño compartido">
@@ -133,8 +132,7 @@
             </a>
           </div>
           <div class="message-bubble">
-            <!-- Puedes añadir más texto a este mensaje si quieres. -->
-            Y si nos cambiamos de fondo?
+            Y si nos cambiamos de fondo? :D
           </div>
         </div>
       </div>
@@ -147,6 +145,22 @@
         </button>
       </form>
       <p class="download-status sr-only" id="download-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="comments-panel" id="comments-panel" role="dialog" aria-modal="true" aria-labelledby="comments-title" aria-hidden="true">
+      <header class="comments-header">
+        <div>
+          <h2 id="comments-title">Comentarios</h2>
+          <p id="comments-video"></p>
+        </div>
+        <button class="comments-close" id="comments-close" type="button" aria-label="Cerrar comentarios">×</button>
+      </header>
+      <div class="comments-list" id="comments-list" aria-live="polite"></div>
+      <form class="comment-composer" id="comment-form">
+        <label class="sr-only" for="comment-input">Escribe un comentario</label>
+        <input id="comment-input" name="comment" type="text" placeholder="Añade un comentario..." autocomplete="off">
+        <button type="submit">Publicar</button>
+      </form>
     </section>
 
     <div class="heart-burst" id="heart-burst" aria-hidden="true">♥</div>

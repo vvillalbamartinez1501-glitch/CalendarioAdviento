@@ -66,6 +66,11 @@ stickerToggle.addEventListener("click", () => {
   stickerTray.setAttribute("aria-hidden", String(!willOpen));
   stickerToggle.setAttribute("aria-expanded", String(willOpen));
   stickerToggle.setAttribute("aria-label", willOpen ? "Cerrar bandeja de stickers" : "Abrir bandeja de stickers");
+  stickerToggle.classList.add("has-used");
+});
+
+messageInput.addEventListener("input", () => {
+  if (messageInput.value.trim()) stickerToggle.classList.add("has-used");
 });
 
 function scrollToLatest() {

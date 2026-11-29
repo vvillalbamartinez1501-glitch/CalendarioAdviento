@@ -226,7 +226,7 @@ button { font: inherit; }
   text-align: center;
 }
 
-.victory-screen[hidden], .retro-alert[hidden] { display: none; }
+.victory-screen[hidden] { display: none; }
 
 .victory-screen h2 {
   position: relative;
@@ -273,32 +273,6 @@ button { font: inherit; }
 
 @keyframes confetti-fall {
   to { transform: translate3d(var(--confetti-drift), 390px, 0) rotate(25deg); }
-}
-
-.retro-alert {
-  position: fixed;
-  z-index: 5;
-  top: 50%;
-  left: 50%;
-  width: min(320px, calc(100vw - 32px));
-  padding: 17px;
-  border-top: 3px solid #fff;
-  border-left: 3px solid #fff;
-  border-right: 3px solid #404040;
-  border-bottom: 3px solid #404040;
-  background: var(--system-gray);
-  box-shadow: 5px 6px 0 #0006;
-  text-align: center;
-  transform: translate(-50%, -50%);
-}
-
-.retro-alert p { margin: 0 0 14px; font: 22px/1.2 var(--terminal-font); }
-
-.alert-button {
-  width: auto;
-  min-width: 86px;
-  padding: 5px 10px;
-  font: 18px/1 var(--terminal-font);
 }
 
 .desktop-icon {

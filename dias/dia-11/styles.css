@@ -196,7 +196,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--gold-bright); o
   .control-label { text-align: center; }
   .difficulty-button { min-height: 40px; font-size: .7rem; }
   .board[data-size="medium"] .cell, .board[data-size="hard"] .cell { border-width: 1px; }
-  .game-hint { max-width: 48%; line-height: 1.4; }
+  .game-footer { flex-wrap: wrap; justify-content: center; padding-top: 5px; }
+  .game-hint { width: 100%; max-width: none; line-height: 1.4; text-align: center; }
 }
 @media (max-width: 360px) {
   body { padding-inline: 8px; }

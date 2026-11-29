@@ -94,6 +94,10 @@ function isDayUnlocked(day, now = getCurrentDate()) {
   return (DEBUG_MODE && DEBUG_UNLOCK_ALL) || (now.getMonth() === 11 && now.getDate() >= day);
 }
 
+function getCalendarDayCount() {
+  return isDayUnlocked(DAY_25.day) ? DAY_25.day : CONSTELLATIONS.length;
+}
+
 function getUnlockDate(day, now = getCurrentDate()) {
   const isDecemberBeforeUnlock = now.getMonth() === 11 && now.getDate() < day;
   const year = isDecemberBeforeUnlock ? now.getFullYear() : now.getFullYear() + 1;
@@ -236,10 +240,12 @@ function createConstellationNode(constellation) {
 }
 
 function renderProgress() {
-  const count = [...openedDays].filter(day => day >= 1 && day <= 25).length;
-  progressCount.textContent = `${count} / 25`;
+  const maxDays = getCalendarDayCount();
+  const count = [...openedDays].filter(day => day >= 1 && day <= maxDays).length;
+  progressCount.textContent = `${count} / ${maxDays}`;
+  progressBar.setAttribute("aria-valuemax", String(maxDays));
   progressBar.setAttribute("aria-valuenow", String(count));
-  progressFill.style.width = `${(count / 25) * 100}%`;
+  progressFill.style.width = `${(count / maxDays) * 100}%`;
 }
 
 function renderPlanets() {
@@ -324,7 +330,7 @@ function renderStars() {
 }
 
 document.querySelector("#reset-progress").addEventListener("click", () => {
-  if (!openedDays.size || !window.confirm("¿Quieres reiniciar el progreso de los 25 días?")) return;
+  if (!openedDays.size || !window.confirm(`¿Quieres reiniciar el progreso de los ${getCalendarDayCount()} días?`)) return;
   try {
     localStorage.removeItem(OPENED_STORAGE_KEY);
   } catch (error) {

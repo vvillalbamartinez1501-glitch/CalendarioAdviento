@@ -29,22 +29,31 @@
       <p class="instructions">Arrastra las piezas hasta el marco. Cada una te acercará un poco más nuestro recuerdo.</p>
     </header>
 
-    <section class="puzzle-shell" aria-label="Puzzle artístico Día 12">
-      <div class="board-stage" id="board-stage">
-        <svg class="puzzle-guide" id="puzzle-guide" viewBox="0 0 500 500" aria-hidden="true">
-          <path d="M0 0H125V167H0Z"/><path d="M125 0H250V167H125Z"/>
-          <path d="M250 0H375V167H250Z"/><path d="M375 0H500V167H375Z"/>
-          <path d="M0 167H125V333H0Z"/><path d="M125 167H250V333H125Z"/>
-          <path d="M250 167H375V333H250Z"/><path d="M375 167H500V333H375Z"/>
-          <path d="M0 333H125V500H0Z"/><path d="M125 333H250V500H125Z"/>
-          <path d="M250 333H375V500H250Z"/><path d="M375 333H500V500H375Z"/>
-          <path class="route-guide" d="M38 82 C82 28 112 110 156 66 C202 20 222 112 278 74 C328 40 356 118 438 48 C414 112 352 146 300 218 C246 286 182 188 128 258 C82 314 96 402 52 462 C112 436 170 392 218 438 C278 492 330 366 388 416 C434 456 458 430 476 392"/>
-        </svg>
+    <button class="layout-toggle" id="layout-toggle" type="button">Cambiar a piezas abajo</button>
 
-        <div class="piece-layer" id="piece-layer" aria-label="Piezas colocadas"></div>
-        <div class="board-glow" aria-hidden="true"></div>
-      </div>
-    </section>
+    <div class="puzzle-workspace" id="puzzle-workspace" data-layout="sides">
+      <section class="puzzle-shell" aria-label="Puzzle artístico Día 12">
+        <div class="board-stage" id="board-stage">
+          <svg class="puzzle-guide" id="puzzle-guide" viewBox="0 0 500 500" aria-hidden="true">
+            <path d="M0 0H125V167H0Z"/><path d="M125 0H250V167H125Z"/>
+            <path d="M250 0H375V167H250Z"/><path d="M375 0H500V167H375Z"/>
+            <path d="M0 167H125V333H0Z"/><path d="M125 167H250V333H125Z"/>
+            <path d="M250 167H375V333H250Z"/><path d="M375 167H500V333H375Z"/>
+            <path d="M0 333H125V500H0Z"/><path d="M125 333H250V500H125Z"/>
+            <path d="M250 333H375V500H250Z"/><path d="M375 333H500V500H375Z"/>
+            <path class="route-guide" d="M38 82 C82 28 112 110 156 66 C202 20 222 112 278 74 C328 40 356 118 438 48 C414 112 352 146 300 218 C246 286 182 188 128 258 C82 314 96 402 52 462 C112 436 170 392 218 438 C278 492 330 366 388 416 C434 456 458 430 476 392"/>
+          </svg>
+
+          <div class="piece-layer" id="piece-layer" aria-label="Piezas colocadas"></div>
+          <div class="board-glow" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <section class="tray-section" aria-label="Bandeja de piezas">
+        <p class="tray-title"><span aria-hidden="true">✦</span> Piezas restantes <span aria-hidden="true">✦</span></p>
+        <div class="piece-tray" id="piece-tray"></div>
+      </section>
+    </div>
 
     <section class="victory-card" id="victory-card" aria-live="polite" hidden>
       <p class="victory-kicker">Recuerdo desbloqueado</p>
@@ -55,10 +64,6 @@
       </button>
     </section>
 
-    <section class="tray-section" aria-label="Bandeja de piezas">
-      <p class="tray-title"><span aria-hidden="true">✦</span> Piezas restantes <span aria-hidden="true">✦</span></p>
-      <div class="piece-tray" id="piece-tray"></div>
-    </section>
   </main>
 
   <!-- Cambiar aquí si nosotros02 es .png o .webp -->
