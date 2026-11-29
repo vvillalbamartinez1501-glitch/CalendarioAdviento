@@ -42,6 +42,8 @@ const photo = document.querySelector("#original-photo");
 const viewToggle = document.querySelector("#view-toggle");
 const downloadLink = document.querySelector("#download-photo");
 const revealNote = document.querySelector("#reveal-note");
+const completionDialog = document.querySelector("#completion-dialog");
+const completionClose = document.querySelector("#completion-close");
 
 const colorButtons = new Map();
 const regionsByNumber = new Map();
@@ -57,6 +59,7 @@ let panX = 0;
 let panY = 0;
 let pointerStart;
 let hintTimeout;
+let completionShown = false;
 
 function buildPalette() {
   for (const color of palette) {
@@ -189,6 +192,12 @@ function finishPainting() {
   }
   revealNote.setAttribute("aria-live", "polite");
   enablePhotoDownload();
+
+  if (!completionShown) {
+    completionShown = true;
+    completionDialog.showModal();
+    document.querySelector("#completion-title").focus();
+  }
 }
 
 function enablePhotoDownload() {
@@ -486,6 +495,7 @@ if (photo.complete && photo.naturalWidth > 0) {
 }
 
 retryButton.addEventListener("click", loadCanvas);
+completionClose.addEventListener("click", () => completionDialog.close());
 
 buildPalette();
 updateTransform();
