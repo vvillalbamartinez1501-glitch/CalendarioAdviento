@@ -25,7 +25,7 @@ function getCurrentDate() {
 }
 
 const CONSTELLATIONS = [
-  { day: 1, name: "Osa Mayor", x: 22, y: 13, points: [[10, 28], [29, 34], [42, 47], [56, 55], [69, 43], [82, 31], [87, 57]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]] },
+  { day: 1, name: "Osa Mayor", url: "dias/dia-01/sobre.html", x: 22, y: 13, points: [[10, 28], [29, 34], [42, 47], [56, 55], [69, 43], [82, 31], [87, 57]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]] },
   { day: 2, name: "Osa Menor", x: 50, y: 9, points: [[16, 68], [30, 51], [46, 44], [60, 53], [70, 65], [76, 43], [87, 29]], lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]], bright: 6 },
   { day: 3, name: "Casiopea", x: 76, y: 11, points: [[10, 32], [29, 64], [48, 34], [68, 67], [89, 30]], lines: [[0, 1], [1, 2], [2, 3], [3, 4]] },
   { day: 4, name: "Orión", x: 56, y: 62, points: [[24, 16], [70, 15], [33, 38], [65, 39], [37, 47], [50, 49], [63, 46], [28, 78], [72, 79]], lines: [[0, 2], [2, 4], [4, 5], [5, 6], [6, 3], [3, 1], [4, 7], [6, 8]], bright: 5 },
@@ -234,7 +234,7 @@ function createConstellationNode(constellation) {
   node.addEventListener("click", () => openDay({
     day: constellation.day,
     name: constellation.name,
-    url: `dias/dia-${String(constellation.day).padStart(2, "0")}/index.html`
+    url: constellation.url || `dias/dia-${String(constellation.day).padStart(2, "0")}/index.html`
   }));
   return node;
 }
