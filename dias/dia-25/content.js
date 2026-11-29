@@ -119,7 +119,7 @@ window.DIA25_CONTENT = {
         ariaLabel: "Amistad",
         items: [
           { date: "2020", dateColor: "date-blue", number: "01", category: "La cuarentena y nosotros", categoryColor: "head-blue", title: "A distancia desde hace más de lo que pensamos", paragraphs: ["Comenzamos a ser amigos realmente en la ESO, teníamos un grupo (de mierda) en común y nos tocó vivir época de cuarentena.", "Quién nos iba a decir en aquellos tiempos que usábamos mascarillas y teníamos que estar siempre tan lejos, que en un futuro querríamos estar tan cerca pero seguir sin poder."], image: "../../assets/images/old_wrapped.jpg", imageAlt: "Recuerdo antiguo de nuestra historia" },
-          { date: "2022", dateColor: "date-pink", number: "02", category: "Amigos cercanos", categoryColor: "head-pink", title: "La primera página de lo nuestro", paragraphs: ["Ese primer momento en que algo hizo clic y empezó una historia que no sabíamos cuánto íbamos a querer."], image: "../../assets/images/nosotros02.jpg", imageAlt: "El comienzo de nuestra historia" }
+          { date: "2022", dateColor: "date-pink", number: "02", category: "Amigos cercanos", categoryColor: "head-pink", title: "Una historia por comenzar", paragraphs: ["De entre todo el grupo comenzar a buscarnos más el uno al otro de forma inconsciente, caernos bien desde el primer momento."], image: "../../assets/images/nosotros02.jpg", imageAlt: "El comienzo de nuestra historia" }
         ]
       },
       {
@@ -127,11 +127,11 @@ window.DIA25_CONTENT = {
         title: "Nuestra historia",
         ariaLabel: "Nuestra historia",
         items: [
-          { date: "2022", dateColor: "date-green", number: "03", category: "Una aventura más", categoryColor: "head-green", title: "Salir a descubrir el mundo", paragraphs: ["Un paseo, una conversación que se alargó y esa sensación de que cualquier lugar es el indicado si vamos juntos."], image: "../../assets/images/nosotros03.jpg", imageAlt: "Un plan para descubrir juntos" },
-          { date: "2023", dateColor: "date-blue", number: "04", category: "Risa compartida", categoryColor: "head-blue", title: "Cuando no podíamos parar de reír", paragraphs: ["Una de esas anécdotas que seguro vamos a volver a contar, aunque ya sepamos el final."], image: "../../assets/images/nosotros01.jpg", imageAlt: "Un momento feliz compartido" },
-          { date: "2023", dateColor: "date-yellow", number: "05", category: "Un recuerdo favorito", categoryColor: "head-yellow", title: "Un día normal que fue perfecto", paragraphs: ["Sin grandes planes ni prisa: solo nosotros, guardando otro recuerdo para la colección."], image: "../../assets/images/jackysally.jpg", imageAlt: "Un recuerdo favorito de los dos" },
-          { date: "2023", dateColor: "date-coral", number: "06", category: "Mucho cariño", categoryColor: "head-coral", title: "Los detalles que dicen “te quiero”", paragraphs: ["Estar, escuchar, acompañarnos y elegirnos también en los días de siempre."], image: "../../assets/images/jackysallyheart.jpg", imageAlt: "Un detalle lleno de cariño" },
-          { date: "2023", dateColor: "date-pink", number: "07", category: "Continuará...", categoryColor: "head-pink", title: "El capítulo que empieza ahora", paragraphs: ["Más planes, más abrazos y todas las aventuras que todavía nos esperan."], image: "../../assets/images/sally.webp", imageAlt: "Una imagen para el capítulo que viene" }
+          { date: "2022", dateColor: "date-green", number: "03", category: "Casilla de salida", categoryColor: "head-green", title: "Salir a descubrir el mundo", paragraphs: ["Un paseo, una conversación que se alargó y esa sensación de que cualquier lugar es el indicado si vamos juntos."], image: "../../assets/images/nosotros03.jpg", imageAlt: "Un plan para descubrir juntos" },
+          { date: "16-03-2022", dateColor: "date-blue", number: "04", category: "Primer beso", categoryColor: "head-blue", title: "Perder el paraguas en el bus", paragraphs: ["Un viaje en el que perdí poco y gané mucho, un primer beso torpe en el bus, recuerdo a atesorar."], image: "../../assets/images/almagro.png", imageAlt: "Teatro Almagro" },
+          { date: "2022-2023", dateColor: "date-blue", number: "04", category: "Querer y querenos", categoryColor: "head-blue", title: "Dos niños que se amaban", paragraphs: ["Siendo muy pequeños, pudimos vivir momentos preciosos juntos, aprender el uno del otro y aprecié que tu compañía era la que más disfrutaba."], image: "../../assets/images/nosotros01.jpg", imageAlt: "Un momento feliz compartido" },
+          { date: "19-dic", dateColor: "date-blue", number: "05", category: "Lo efímero de la trinquilidad", categoryColor: "head-blue", title: "La calma antes de la tormenta", paragraphs: ["De un momento a otro, por haber estado sentados en un banco, las cosas se torcieron tanto que mi vida no vovió a ser la misma, pero por lo menos seguías en ella.<br> Todo lo malo era menos malo porque estaba a tu lado, pero las cosas se volvieron más difíciles, pero nos teníamos el uno al otro"]  },
+          { date: "08-mar", dateColor: "date-red", number: "06", category: "Un final amargo", categoryColor: "head-white", title: "La tormenta después de la calma", paragraphs: ["Al final, llego lo inevitable, todo lo que podía salir mal salió mal. <br> Nunca podré lamentar algo tanto como lamento lo que pasó, y aunque me arrepienta de todo lo que hubimos de sufrir, desconozco que cualquier desenlace alternativo que podría haber tenido. <br> Espero que nunca tengamos que pasar por nada parecido, ni que nada nos separe de forma tan secante"]  }
         ]
       },
       {
@@ -139,14 +139,13 @@ window.DIA25_CONTENT = {
         title: "Actualidad",
         ariaLabel: "Actualidad",
         items: [
-          { date: "2023", dateColor: "date-yellow", number: "08", category: "El reencuentro", categoryColor: "head-yellow", title: "Como que \"?\" 😭", kind: "map", mapUrl: "https://wplace.live/?lat=40.311099645730174&lng=-4.127783203125027&zoom=15.438039445042193", mapTitle: "Mapa del lugar del reencuentro" },
-          { date: "2022", dateColor: "date-pink", number: "09", category: "Playlists", categoryColor: "head-pink", title: "", kind: "playlists", playlists: [
-            { url: "https://open.spotify.com/embed/playlist/7Gyd7xv2pMlQMro8bZw8HP?utm_source=generator&si=bdf30e18d58644c1", title: "Segunda playlist compartida" },
-            { url: "https://open.spotify.com/embed/playlist/045OTF0i1mWgla764zxfJu?utm_source=generator&si=189073e98e0a4607", title: "Primera playlist compartida" }
+          { date: "2026", dateColor: "date-yellow", number: "08", category: "El reencuentro", categoryColor: "head-yellow", title: "Como que \"?\" 😭", paragraphs: ["Que el lugar donde nos reecontramos fuera tan cerca y a la vez tan lejos. <br> Un mapa virtual donde nos buscamos, y gracias a lo cual retomamos el contacto, me alegra mucho poder haber coincidido de esta manera, y que por raro que se me hiciera al princpio, pudieramos volver a hablar."], kind: "map", mapUrl: "https://wplace.live/?lat=40.311099645730174&lng=-4.127783203125027&zoom=15.438039445042193", mapTitle: "Mapa del lugar del reencuentro" },
+          { date: "2026", dateColor: "date-pink", number: "You were a wonderful experience...", category: "You were... everything...", categoryColor: "head-pink", title: "Las primeras dedicatorias", paragraphs: ["Ñam ñam migajas supongo, porque cuando no nos decíamos las cosas, las pensabamos mientras escuchábamos música, mientra nos pensábamos nos extrañábamos."], kind: "playlists", playlists: [
+            { url: "https://open.spotify.com/embed/playlist/7Gyd7xv2pMlQMro8bZw8HP?utm_source=generator&si=bdf30e18d58644c1", title: "You were a wonderful experience..." },
+            { url: "https://open.spotify.com/embed/playlist/045OTF0i1mWgla764zxfJu?utm_source=generator&si=189073e98e0a4607", title: "You were... everything..." }
           ] },
-          { date: "2022", dateColor: "date-green", number: "10", category: "Al baño sin luz", categoryColor: "head-green", title: "El segundo primer beso", paragraphs: [], image: "../../assets/images/us01.jpg", imageAlt: "El segundo primer beso" },
-          { date: "2022", dateColor: "date-coral", number: "11", category: "Otro sitio especial", categoryColor: "head-coral", title: "Un recuerdo para guardar", paragraphs: [], image: "../../assets/images/us02.jpg", imageAlt: "Un recuerdo especial juntos" },
-          { date: "2022", dateColor: "date-blue", number: "12", category: "Y otro más", categoryColor: "head-blue", title: "Más momentos juntos", paragraphs: [], image: "../../assets/images/us03.jpg", imageAlt: "Otro momento juntos" }
+          { date: "2026", dateColor: "date-green", number: "10", category: "Al baño sin luz", categoryColor: "head-green", title: "El segundo primer beso", paragraphs: [""], image: "../../assets/images/us01.jpg", imageAlt: "El segundo primer beso" },
+          { date: "2026", dateColor: "date-coral", number: "11", category: "De aqui en adelante", categoryColor: "head-coral", title: "Un recuerdo para guardar", paragraphs: [""], image: "../../assets/images/us03.jpg", imageAlt: "Un recuerdo especial juntos" }
         ]
       }
     ]
@@ -181,12 +180,10 @@ window.DIA25_CONTENT = {
     header: "PARA MI PERSONA FAVORITA",
     paragraphs: [
       "Mi amor:",
-      "Si pudiera guardar este año en una cajita, pondría ahí cada risa, cada abrazo y todos esos momentos sencillos que se volvieron especiales solo porque los compartimos.",
-      "Gracias por estar, por escucharme, por hacerme reír y por ser ese lugar al que siempre quiero volver. Lo que más me ilusiona de todo lo que vivimos es saber que todavía nos esperan un montón de primeras veces.",
-      "Ojalá el próximo año nos encuentre así: haciendo planes, inventando otros sobre la marcha y eligiéndonos en los días grandes y en los pequeñitos."
+      "Si pudiera guardar este año en una cajita, pondría ahí cada risa, cada abrazo y todos esos momentos sencillos <br> que se volvieron especiales solo porque los compartimos."
     ],
     signoff: "Feliz Navidad. Te quiero con todo mi corazón.",
-    signature: "Siempre tuyo/a ♡"
+    signature: "Siempre tuyo ♡"
   },
 
   wishes: {
@@ -259,9 +256,9 @@ function renderWrappedSlide(slide, index) {
 function renderTimelineItem(item) {
   let body = "";
   if (item.kind === "map") {
-    body = `<div class="timeline-content timeline-content-full"><h4>${item.title}</h4><iframe class="timeline-map" src="${item.mapUrl}" title="${item.mapTitle}" allowfullscreen></iframe></div>`;
+    body = `<div class="timeline-content timeline-content-full"><h4>${item.title}</h4>${(item.paragraphs || []).map((paragraph) => `<p>${paragraph}</p>`).join("")}<iframe class="timeline-map" src="${item.mapUrl}" title="${item.mapTitle}" allowfullscreen></iframe></div>`;
   } else if (item.kind === "playlists") {
-    body = `<div class="timeline-content timeline-content-full">${item.title ? `<h4>${item.title}</h4>` : ""}<div class="timeline-playlists">${item.playlists.map((playlist) => `<iframe src="${playlist.url}" title="${playlist.title}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`).join("")}</div></div>`;
+    body = `<div class="timeline-content timeline-content-full">${item.title ? `<h4>${item.title}</h4>` : ""}${(item.paragraphs || []).map((paragraph) => `<p>${paragraph}</p>`).join("")}<div class="timeline-playlists">${item.playlists.map((playlist) => `<iframe src="${playlist.url}" title="${playlist.title}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`).join("")}</div></div>`;
   } else {
     body = `<div class="timeline-content${item.image ? "" : " timeline-content-text-only"}">${item.title ? `<h4>${item.title}</h4>` : ""}${item.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join("")}${item.image ? `<figure class="timeline-photo"><img src="${item.image}" alt="${item.imageAlt}"></figure>` : ""}</div>`;
   }
