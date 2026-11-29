@@ -44,7 +44,7 @@ const PUBLICACIONES = [
     dateLabel: "11 DE DICIEMBRE"
   },
   {
-    username: "navidad_en_pareja",
+    username: "un_chat_muy_intimo",
     location: "Un detalle para compartir",
     avatar: "../../assets/images/jackysallyheart.jpg",
     image: "../../assets/images/fondo-navideño-tiktok.jpg",
