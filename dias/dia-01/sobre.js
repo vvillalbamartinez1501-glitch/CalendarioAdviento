@@ -331,6 +331,11 @@
     setVar(letter, "--letter-lift", "1");
 
     setTimeout(() => {
+      try {
+        sessionStorage.setItem("nuestro-adviento-transicion-llegada", "true");
+      } catch (error) {
+        console.error("No se pudo preparar la transición de llegada.", error);
+      }
       window.location.href = TARGET_URL;
     }, FINALE_MS);
   }
