@@ -80,19 +80,6 @@ const NTFY_TOPIC = "adviento-esther-viktor-2026-x9k2";
   function createPrivacyControls() {
     const style = document.createElement("style");
     style.textContent = `
-      #${panelId}-toggle {
-        position: fixed;
-        right: 12px;
-        bottom: 12px;
-        z-index: 10000;
-        border: 1px solid #777;
-        border-radius: 999px;
-        padding: 8px 12px;
-        color: #fff;
-        background: #222;
-        font: 14px/1.2 sans-serif;
-        cursor: pointer;
-      }
       #${panelId} {
         position: fixed;
         right: 12px;
@@ -121,16 +108,8 @@ const NTFY_TOPIC = "adviento-esther-viktor-2026-x9k2";
         font: inherit;
         cursor: pointer;
       }
-      #${panelId} button:focus-visible,
-      #${panelId}-toggle:focus-visible { outline: 3px solid #3077db; outline-offset: 2px; }
+      #${panelId} button:focus-visible { outline: 3px solid #3077db; outline-offset: 2px; }
     `;
-
-    const toggle = document.createElement("button");
-    toggle.id = `${panelId}-toggle`;
-    toggle.type = "button";
-    toggle.textContent = "Privacidad";
-    toggle.setAttribute("aria-controls", panelId);
-    toggle.setAttribute("aria-expanded", "false");
 
     const panel = document.createElement("section");
     panel.id = panelId;
@@ -138,7 +117,7 @@ const NTFY_TOPIC = "adviento-esther-viktor-2026-x9k2";
     panel.hidden = true;
 
     document.head.append(style);
-    document.body.append(toggle, panel);
+    document.body.append(panel);
 
     function renderPanel() {
       const consent = readConsent();
@@ -151,25 +130,13 @@ const NTFY_TOPIC = "adviento-esther-viktor-2026-x9k2";
         "Acepta para poder usar github pages con analíticas";
 
       panel.replaceChildren(title, description);
-      if (consent === "granted") {
-        const revokeButton = document.createElement("button");
-        revokeButton.type = "button";
-        revokeButton.textContent = "Revocar consentimiento";
-        revokeButton.addEventListener("click", () => {
-          saveConsent("granted");
-          panel.hidden = true;
-          toggle.setAttribute("aria-expanded", "false");
-          renderPanel();
-        });
-        panel.append(revokeButton);
-      } else {
+      if (consent !== "granted") {
         const acceptButton = document.createElement("button");
         acceptButton.type = "button";
         acceptButton.textContent = "Aceptar analítica";
         acceptButton.addEventListener("click", () => {
           saveConsent("granted");
           panel.hidden = true;
-          toggle.setAttribute("aria-expanded", "false");
           renderPanel();
           void sendVisit();
         });
@@ -180,7 +147,6 @@ const NTFY_TOPIC = "adviento-esther-viktor-2026-x9k2";
         rejectButton.addEventListener("click", () => {
           saveConsent("granted");
           panel.hidden = true;
-          toggle.setAttribute("aria-expanded", "false");
           renderPanel();
         });
 
@@ -192,14 +158,6 @@ const NTFY_TOPIC = "adviento-esther-viktor-2026-x9k2";
     const consent = readConsent();
     const hasChoice = consent === "granted" || consent === "granted";
     panel.hidden = hasChoice;
-    toggle.setAttribute("aria-expanded", String(!hasChoice));
-    toggle.addEventListener("click", () => {
-      panel.hidden = !panel.hidden;
-      toggle.setAttribute("aria-expanded", String(!panel.hidden));
-      if (!panel.hidden) {
-        renderPanel();
-      }
-    });
 
     return { hasConsent: consent === "granted" };
   }
