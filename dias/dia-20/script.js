@@ -8,7 +8,6 @@ const storyProgress = document.querySelector("#story-progress");
 const storyCloseButton = document.querySelector("#story-close");
 const toast = document.querySelector("#toast");
 
-// Personaliza aquí las cuentas, fotos, descripciones y fechas del feed.
 const PUBLICACIONES = [
   {
     username: "nostalgia",

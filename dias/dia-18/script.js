@@ -277,7 +277,6 @@ function configureSvg(svg) {
     throw new Error("El archivo SVG no se pudo interpretar.");
   }
 
-  // El SVG enlaza cada zona con su número mediante metadata-pathID.
   const root = document.importNode(svg.documentElement, true);
   if (root.localName !== "svg") {
     throw new Error("El archivo no contiene un lienzo SVG válido.");
@@ -490,7 +489,6 @@ photo.addEventListener("error", () => {
 });
 
 if (photo.complete && photo.naturalWidth > 0) {
-  // Una imagen en caché puede terminar de cargar antes de registrar el evento load.
   handlePhotoLoad();
 }
 

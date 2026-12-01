@@ -1,4 +1,3 @@
-// Personaliza el contenido de esta página editando solo este archivo.
 window.DIA25_CONTENT = {
   meta: {
     title: "Día 25 · Nuestro Wrapped",

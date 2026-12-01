@@ -1,6 +1,3 @@
-// ==========================================
-// EDITAR AQUÍ LAS PALABRAS OCULTAS
-// ==========================================
 const PALABRAS_OCULTAS = [
   "TE QUIERO MUCHO",
   "TE AMO",

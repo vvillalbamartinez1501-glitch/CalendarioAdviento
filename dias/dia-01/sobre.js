@@ -1,19 +1,12 @@
-/* ==========================================================================
-   Día 1 · Sobre interactivo
-   Máquina de estados en 3 pasos controlada por Pointer Events:
-     1. Romper el lacre (arrastre horizontal)
-     2. Levantar la solapa (arrastre hacia arriba)
-     3. Sacar la carta (arrastre hacia arriba) → index.html
-   ========================================================================== */
 
 (() => {
   "use strict";
 
-  const SEAL_DISTANCE = 110;      // px de recorrido horizontal para romper el lacre
-  const FLAP_AUTO_OPEN = 0.75;    // a partir de aquí la solapa termina sola
-  const LETTER_AUTO_OUT = 0.82;   // a partir de aquí la carta termina de salir sola
-  const IDLE_HELP_MS = 12000;     // ayuda reforzada tras inactividad
-  const FINALE_MS = 820;          // duración de la expansión final antes de redirigir
+  const SEAL_DISTANCE = 110;
+  const FLAP_AUTO_OPEN = 0.75;
+  const LETTER_AUTO_OUT = 0.82;
+  const IDLE_HELP_MS = 12000;
+  const FINALE_MS = 820;
   const TARGET_URL = "index.html";
 
   const body = document.body;
@@ -55,7 +48,6 @@
 
   let idleTimer = 0;
 
-  /* ---------- Utilidades ---------- */
 
   const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
   const setVar = (el, name, value) => el.style.setProperty(name, value);
@@ -63,10 +55,9 @@
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
   function vibrate(pattern) {
-    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (_) { /* sin vibración */ }
+    try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (_) { }
   }
 
-  /* ---------- Sonido procedural (Web Audio API, sin archivos) ---------- */
 
   const audio = {
     ctx: null,
@@ -87,7 +78,6 @@
       const length = Math.floor(ctx.sampleRate * 2);
       const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
       const data = buffer.getChannelData(0);
-      // Ruido ligeramente "rosado" para que el papel suene menos áspero
       let last = 0;
       for (let i = 0; i < length; i++) {
         const white = Math.random() * 2 - 1;
@@ -134,7 +124,6 @@
     noiseBurst({ at: 0.028, dur: 0.07, type: "highpass", freq: 1600, q: 0.6, gain: 0.45 });
     noiseBurst({ at: 0.07, dur: 0.12, freq: 900, q: 0.9, gain: 0.32 });
     noiseBurst({ at: 0.13, dur: 0.04, freq: 4200, q: 2, gain: 0.18 });
-    // Golpe sordo de la cera al soltarse
     const t = ctx.currentTime;
     const osc = ctx.createOscillator();
     const g = ctx.createGain();
@@ -191,7 +180,6 @@
     noiseBurst({ dur: 0.55, freq: 700, sweepTo: 3600, q: 0.7, gain: 0.16 });
   }
 
-  /* ---------- Ayuda visual ---------- */
 
   function setHint(text) {
     if (hint.textContent === text) return;
@@ -220,7 +208,6 @@
     idleTimer = setTimeout(showStrongHelp, IDLE_HELP_MS);
   }
 
-  /* ---------- Render de cada paso ---------- */
 
   function renderSeal(dx, progress) {
     const pull = clamp(dx * 0.22, -26, 26);
@@ -248,7 +235,6 @@
     setVar(letter, "--letter-lift", progress.toFixed(3));
   }
 
-  /* ---------- Transiciones de estado ---------- */
 
   function goStep(step) {
     state.step = step;
@@ -269,7 +255,6 @@
     vibrate([18, 30, 12]);
     seal.classList.add("is-broken");
 
-    // La solapa "respira" al quedar libre
     await wait(160);
     flap.classList.add("is-animating");
     renderFlap(0.05);
@@ -312,17 +297,15 @@
     letter.classList.remove("is-animating");
     letter.classList.add("is-front");
 
-    // Calcula la transformación que lleva la carta al centro de la pantalla
     const envRect = envelope.getBoundingClientRect();
     const w = letter.offsetWidth;
     const h = letter.offsetHeight;
     const bottomX = envRect.left + letter.offsetLeft + w / 2;
-    const bottomY = envRect.top + letter.offsetTop + h;   // transform-origin: 50% 100%
+    const bottomY = envRect.top + letter.offsetTop + h;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const scale = Math.min((vw * 0.9) / w, (vh * 0.78) / h, 2.4);
 
-    // Fuerza el reflujo para que la transición parta del estado actual
     void letter.offsetWidth;
     setVar(letter, "--letter-x", `${(vw / 2 - bottomX).toFixed(1)}px`);
     setVar(letter, "--letter-y", `${(vh / 2 - bottomY + (h * scale) / 2).toFixed(1)}px`);
@@ -340,7 +323,6 @@
     }, FINALE_MS);
   }
 
-  /* ---------- Gestos con Pointer Events ---------- */
 
   function onPointerDown(event) {
     if (state.busy || state.dragging || state.step === "done") return;
@@ -348,11 +330,10 @@
 
     ensureAudio();
 
-    // El paso 1 exige empezar sobre el lacre
     if (state.step === 1 && !event.target.closest("#wax-seal")) return;
 
     event.preventDefault();
-    try { envelope.setPointerCapture(event.pointerId); } catch (_) { /* puntero ya liberado */ }
+    try { envelope.setPointerCapture(event.pointerId); } catch (_) { }
 
     Object.assign(state, {
       dragging: true,
@@ -430,12 +411,11 @@
     endDrag(true);
   }
 
-  /** Termina el arrastre. Si `springBack`, devuelve el paso actual a su estado inicial. */
   function endDrag(springBack) {
     if (!state.dragging) return;
     state.dragging = false;
     body.classList.remove("is-dragging");
-    try { envelope.releasePointerCapture(state.pointerId); } catch (_) { /* nada que liberar */ }
+    try { envelope.releasePointerCapture(state.pointerId); } catch (_) { }
     rustleStop();
 
     if (!springBack) return;
@@ -457,7 +437,6 @@
       setTimeout(() => letter.classList.remove("is-animating"), 720);
     }
 
-    // Un gesto muy corto suele ser un intento: si se repite sin avanzar, ayudamos antes
     if (state.progress < 0.08) state.shortTries = (state.shortTries || 0) + 1;
     if (state.shortTries >= 3) {
       state.shortTries = 0;
@@ -467,7 +446,6 @@
     }
   }
 
-  /* ---------- Teclado (respaldo accesible) ---------- */
 
   function onKeyDown(event) {
     if (event.key !== "Enter" && event.key !== " ") return;
@@ -479,7 +457,6 @@
     else if (state.step === 3) extractLetter();
   }
 
-  /* ---------- Polvo dorado ---------- */
 
   function sprinkleDust() {
     const count = window.innerWidth < 600 ? 22 : 38;
@@ -501,10 +478,8 @@
     dust.appendChild(frag);
   }
 
-  /* ---------- Inicio ---------- */
 
   function init() {
-    // Clona el grabado del lacre en ambas mitades para poder partirlo
     const template = document.getElementById("seal-art-template");
     seal.querySelectorAll(".seal__art").forEach(art => {
       art.appendChild(template.content.cloneNode(true));
@@ -524,7 +499,6 @@
       showStrongHelp();
     });
 
-    // Si se vuelve con el botón "atrás" desde la carta, reinicia la escena
     window.addEventListener("pageshow", event => {
       if (event.persisted) window.location.reload();
     });

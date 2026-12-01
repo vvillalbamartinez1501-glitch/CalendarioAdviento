@@ -145,7 +145,6 @@ h1 {
     repeating-radial-gradient(circle at center, transparent 0 9px, rgba(20, 20, 25, .48) 10px 11px, rgba(255, 255, 255, .13) 12px 13px),
     radial-gradient(circle at 50% 50%, #574e35 0 15%, #292a2b 16% 28%, #101216 62%, #24252a 74%, #090a0d 100%);
     box-shadow: 0 0 60px rgba(244, 226, 133, .45), inset 0 0 24px rgba(0, 0, 0, .55);
-    /* Velocidad del disco: aumenta el valor para girar más lento (actualmente 24 segundos por vuelta). */
     animation: spin 24s linear infinite;
     animation-play-state: paused;
     transition: box-shadow .35s ease, filter .35s ease;
@@ -156,7 +155,6 @@ h1 {
     box-shadow: 0 0 72px rgba(244, 226, 133, .55), inset 0 0 24px rgba(0, 0, 0, .55);
 }
 
-/* [HUECO_IMAGEN_1_DISCO_GIRATORIO] Sustituye el src por tu caratula o foto circular. */
 .record-art {
     position: absolute;
     inset: 0;
@@ -229,7 +227,6 @@ h1 {
 .tonearm__needle { stroke: #f4e285; stroke-linecap: round; stroke-width: 2; }
 .scene.is-playing .tonearm { transform: rotate(0deg); }
 
-/* [HUECO_IMAGEN_2_JACK_SALLY_SIN_FONDO] PNG transparente centrado sobre el disco y la colina. */
 .characters {
     position: absolute;
     z-index: 3;

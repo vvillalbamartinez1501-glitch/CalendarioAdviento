@@ -63,7 +63,6 @@ function loadSprite(filename) {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.onload = () => resolve([filename, image]);
-    // Adjust this relative path if the game folder is moved.
     image.onerror = () => reject(new Error(`No se pudo cargar el sprite: ${filename}`));
     image.src = `../../assets/images/sprites/${filename}`;
   });

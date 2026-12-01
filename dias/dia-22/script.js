@@ -1,6 +1,4 @@
-// Sprites reutilizados del Día 23; ajusta esta ruta si cambia la ubicación.
 const SPRITES_PATH = "../../assets/images/sprites/";
-// Si los objetos están en assets globales, cambia esta ruta a "../../assets/images/".
 const ITEMS_PATH = "./";
 
 const WIDTH = 960;

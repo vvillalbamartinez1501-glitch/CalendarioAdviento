@@ -1,11 +1,3 @@
-/*
- * Efectos puramente visuales del calendario.
- * No toca el progreso, el desbloqueo ni la navegación: solo dibuja y anima.
- *
- * Rendimiento: las capas de estrellas se dibujan una sola vez y se mueven con
- * transform (GPU); solo un lienzo pequeño de estrellas que titilan y fugaces se
- * repinta, a ~30 fps salvo cuando cruza una estrella fugaz.
- */
 (() => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -16,7 +8,6 @@
   const rand = (min, max) => min + Math.random() * (max - min);
   const pick = list => list[Math.floor(Math.random() * list.length)];
 
-  /* ---------- Sprites de estrella (se generan una vez por color) ---------- */
   const STAR_COLORS = ["#ffffff", "#ffffff", "#e6efff", "#cfe0ff", "#a9c6ff", "#fff3dd", "#ffe2b8", "#ffd0a0"];
   const spriteCache = new Map();
 
@@ -37,7 +28,6 @@
     return sprite;
   }
 
-  /* ---------- Cielo de estrellas ---------- */
   const starfield = document.querySelector(".starfield");
   if (starfield) {
     const MARGIN = 40;
@@ -70,7 +60,6 @@
     let lastNebulaY = "";
     let objectUrls = [];
 
-    // Dibuja una baldosa estática por capa y la usa como fondo repetido.
     const buildLayers = () => {
       objectUrls.forEach(url => URL.revokeObjectURL(url));
       objectUrls = [];
@@ -89,7 +78,6 @@
           ctx.globalAlpha = rand(...layer.alpha);
           const sprite = getSprite(pick(STAR_COLORS));
           ctx.drawImage(sprite, x - drawSize / 2, y - drawSize / 2, drawSize, drawSize);
-          // Repite en el borde vertical para que la baldosa encaje sin cortes.
           if (y < drawSize) ctx.drawImage(sprite, x - drawSize / 2, y + height - drawSize / 2, drawSize, drawSize);
           if (y > height - drawSize) ctx.drawImage(sprite, x - drawSize / 2, y - height - drawSize / 2, drawSize, drawSize);
         }
@@ -209,7 +197,6 @@
 
       if (now > nextShootingStar) spawnShootingStar(now);
       shootingStars = shootingStars.filter(shot => now - shot.born < shot.life);
-      // 30 fps para el titileo; 60 fps solo mientras cruza una estrella fugaz.
       if (shootingStars.length || now - lastTwinkle > 33) {
         lastTwinkle = now;
         drawTwinkle(now);
@@ -235,7 +222,6 @@
     }
   }
 
-  /* ---------- Sistema solar: cinturón de asteroides e iluminación ---------- */
   const solarSystem = document.querySelector("#solar-system");
   if (solarSystem) {
     const belt = document.createElement("canvas");
@@ -244,7 +230,6 @@
     solarSystem.prepend(belt);
     const beltCtx = belt.getContext("2d");
     const ROCK_COLORS = ["#b9a894", "#8f8579", "#cdbfae", "#a3927f", "#7d7671"];
-    // Agrupados por color para cambiar fillStyle solo 5 veces por fotograma.
     const asteroidGroups = ROCK_COLORS.map(color => ({ color, rocks: [] }));
     for (let index = 0; index < 280; index += 1) {
       const spread = (Math.random() + Math.random() + Math.random()) / 3 - 0.5;
@@ -305,11 +290,9 @@
       const sunX = sunRect.left + sunRect.width / 2;
       const sunY = sunRect.top + sunRect.height / 2;
       const planets = [...solarSystem.querySelectorAll(".planet")];
-      // Primero todas las lecturas, después todas las escrituras (sin layout thrashing).
       const angles = planets.map(planet => {
         const rect = planet.getBoundingClientRect();
         let angle = Math.atan2(sunY - (rect.top + rect.height / 2), sunX - (rect.left + rect.width / 2)) * (180 / Math.PI);
-        // Ángulo continuo: evita que la transición dé la vuelta larga al cruzar ±180°.
         const previous = planetAngles.get(planet);
         if (previous !== undefined) angle += Math.round((previous - angle) / 360) * 360;
         planetAngles.set(planet, angle);
@@ -320,7 +303,6 @@
 
     const solarLoop = now => {
       if (!solarVisible) return;
-      // Cinturón a ~30 fps e iluminación cada ~120 ms (la sombra se suaviza con una transición CSS).
       if (now - lastBeltDraw > 33) {
         const delta = Math.min(0.1, (now - lastBeltTime) / 1000);
         lastBeltTime = now;
@@ -363,7 +345,6 @@
     }
   }
 
-  /* ---------- Pausa las animaciones del mapa cuando no se ve ---------- */
   const map = document.querySelector("#celestial-map");
   if (map && "IntersectionObserver" in window) {
     new IntersectionObserver(entries => {
@@ -371,7 +352,6 @@
     }, { rootMargin: "100px" }).observe(map);
   }
 
-  /* ---------- Apariciones escalonadas al hacer scroll ---------- */
   const revealGroups = [
     ".intro > *",
     ".section-title",
@@ -402,7 +382,6 @@
     revealTargets.forEach(element => element.classList.add("is-revealed"));
   }
 
-  /* ---------- Rastro de luz al recorrer el mapa ---------- */
   if (map && finePointer && !reducedMotion) {
     let lastSpark = 0;
     let liveSparks = 0;
