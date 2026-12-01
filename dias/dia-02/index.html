@@ -74,8 +74,16 @@
             <span class="play-icon" id="play-icon" aria-hidden="true">▶</span>
             <span id="play-label">Reproducir</span>
           </button>
+          <button class="next-track-button" id="next-track-button" type="button" hidden>
+            Siguiente canción <span aria-hidden="true">⏭</span>
+          </button>
           <span class="playing-status" id="playing-status" aria-live="polite">Aguja en pausa</span>
         </div>
+        <p class="playlist-status" id="playlist-status" aria-live="polite">La playlist estará disponible el 3 de diciembre.</p>
+        <section class="playlist-preview" id="playlist-preview" aria-label="Canciones de la playlist" hidden>
+          <p class="playlist-heading">Elige una canción</p>
+          <ol class="playlist-list" id="playlist-list"></ol>
+        </section>
         <!--
         <div class="audio-slot">
           <strong>Mai</strong>
@@ -95,26 +103,49 @@
     const playLabel = document.querySelector("#play-label");
     const playIcon = document.querySelector("#play-icon");
     const playingStatus = document.querySelector("#playing-status");
+    const patchCard = document.querySelector(".patch-card");
+    const nextTrackButton = document.querySelector("#next-track-button");
+    const playlistStatus = document.querySelector("#playlist-status");
+    const playlistPreview = document.querySelector("#playlist-preview");
+    const playlistList = document.querySelector("#playlist-list");
+    const trackTitle = document.querySelector(".track-title");
+    const trackArtist = document.querySelector(".track-artist");
     const recordArt = document.querySelector(".record-art");
     const charactersImage = document.querySelector("#characters-image");
     const characterFallback = document.querySelector("#character-fallback");
     const maiAudio = document.querySelector("#mai-audio");
+    const playlist = [
+      { title: "A VOS", file: "A VOS_spotdown.org.mp3" },
+      { title: "Ama De Mi Sol", file: "Ama De Mi Sol_spotdown.org.mp3" },
+      { title: "Carencias de cordura", file: "CARENCIAS DE CORDURA_spotdown.org.mp3" },
+      { title: "El poema", file: "EL POEMA_spotdown.org.mp3" },
+      { title: "En la otra vida", file: "En la otra vida_spotdown.org.mp3" },
+      { title: "Me Encanta(s)", file: "Me Encanta(s)_spotdown.org.mp3" },
+      { title: "Morocha", file: "Morocha_spotdown.org.mp3" },
+      { title: "Más que amigos", file: "Más que amigos_spotdown.org.mp3" },
+      { title: "Pregunta y respuesta", file: "Pregunta y respuesta_spotdown.org.mp3" },
+      { title: "Tu manta", file: "TU MANTA_spotdown.org.mp3" },
+      { title: "Tus vueltas", file: "Tus Vueltas_spotdown.org.mp3" }
+    ];
+    const today = new Date();
+    const playlistUnlocked = today.getMonth() === 11 && today.getDate() >= 3;
+    let currentTrackIndex = 0;
 
-    function setPlaying(isPlaying) {
-      const label = isPlaying ? "Pausar la escena" : "Reproducir la escena";
-      recordControl.closest(".scene").classList.toggle("is-playing", isPlaying);
-      recordControl.setAttribute("aria-pressed", String(isPlaying));
+    function setPlaying(shouldPlay) {
+      const label = shouldPlay ? "Pausar la escena" : "Reproducir la escena";
+      recordControl.closest(".scene").classList.toggle("is-playing", shouldPlay);
+      recordControl.setAttribute("aria-pressed", String(shouldPlay));
       recordControl.setAttribute("aria-label", label);
-      playButton.setAttribute("aria-pressed", String(isPlaying));
+      playButton.setAttribute("aria-pressed", String(shouldPlay));
       playButton.setAttribute("aria-label", label);
-      playLabel.textContent = isPlaying ? "Pausar" : "Reproducir";
-      playIcon.textContent = isPlaying ? "Ⅱ" : "▶";
-      playingStatus.textContent = isPlaying ? "La luna está girando" : "Aguja en pausa";
+      playLabel.textContent = shouldPlay ? "Pausar" : "Reproducir";
+      playIcon.textContent = shouldPlay ? "Ⅱ" : "▶";
+      playingStatus.textContent = shouldPlay ? "La luna está girando" : "Aguja en pausa";
 
-      if (isPlaying) {
+      if (shouldPlay) {
         maiAudio.play().catch((error) => {
           if (error.name !== "NotAllowedError") {
-            console.error("No se pudo reproducir mai.m4a.", error);
+            console.error("No se pudo reproducir la canción seleccionada.", error);
           }
         });
       } else {
@@ -126,8 +157,68 @@
       setPlaying(recordControl.getAttribute("aria-pressed") !== "true");
     }
 
+    function updatePlaylistSelection() {
+      playlistList.querySelectorAll(".track-option").forEach((button, index) => {
+        const isCurrent = index === currentTrackIndex;
+        button.classList.toggle("track-option--current", isCurrent);
+        if (isCurrent) button.setAttribute("aria-current", "true");
+        else button.removeAttribute("aria-current");
+      });
+    }
+
+    function renderPlaylist() {
+      const fragment = document.createDocumentFragment();
+      playlist.forEach((track, index) => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        const number = document.createElement("span");
+        const title = document.createElement("span");
+
+        button.className = "track-option";
+        button.type = "button";
+        button.setAttribute("aria-label", `Reproducir ${track.title}`);
+        number.className = "track-option__number";
+        number.textContent = String(index + 1).padStart(2, "0");
+        title.className = "track-option__title";
+        title.textContent = track.title;
+        button.append(number, title);
+        button.addEventListener("click", () => playTrack(index));
+        item.append(button);
+        fragment.append(item);
+      });
+      playlistList.replaceChildren(fragment);
+    }
+
+    function playTrack(index, shouldPlay = true) {
+      currentTrackIndex = index % playlist.length;
+      const track = playlist[currentTrackIndex];
+      trackTitle.textContent = track.title;
+      trackArtist.textContent = `Canción ${currentTrackIndex + 1} de ${playlist.length}`;
+      updatePlaylistSelection();
+      maiAudio.src = new URL(`../../assets/audio/${encodeURIComponent(track.file)}`, document.baseURI).href;
+      maiAudio.load();
+      setPlaying(shouldPlay);
+    }
+
+    if (playlistUnlocked) {
+      patchCard.classList.add("patch-card--playlist");
+      maiAudio.loop = false;
+      nextTrackButton.hidden = false;
+      playlistPreview.hidden = false;
+      playlistStatus.textContent = "Playlist del Día 3";
+      renderPlaylist();
+      playTrack(0, false);
+    }
+
     recordControl.addEventListener("click", togglePlaying);
     playButton.addEventListener("click", togglePlaying);
+    nextTrackButton.addEventListener("click", () => {
+      if (playlistUnlocked) playTrack(currentTrackIndex + 1);
+    });
+    maiAudio.addEventListener("ended", () => {
+      if (playlistUnlocked) playTrack(currentTrackIndex + 1);
+      else setPlaying(false);
+    });
 
     recordArt.addEventListener("error", () => {
       recordArt.hidden = true;

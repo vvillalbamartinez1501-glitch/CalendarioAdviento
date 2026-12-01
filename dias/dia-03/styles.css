@@ -297,6 +297,34 @@
 
     .footer-note span { color: var(--rose); }
 
+    .turntable-link {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      margin: 22px auto 0;
+      padding: 0 20px;
+      border: 1px dashed rgba(230, 222, 200, .72);
+      border-radius: 2px 12px 2px 12px;
+      color: #F1EBDD;
+      background: rgba(74, 139, 124, .2);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .22);
+      font-family: var(--typewriter);
+      font-size: .8rem;
+      letter-spacing: .035em;
+      text-decoration: none;
+      transition: border-color .2s ease, color .2s ease, background .2s ease, transform .2s ease;
+    }
+
+    .turntable-link:hover {
+      border-color: var(--ochre);
+      color: #fff;
+      background: rgba(74, 139, 124, .36);
+      transform: translateY(-2px);
+    }
+
+    .turntable-link:focus-visible { outline: 2px solid var(--thread); outline-offset: 4px; }
+
     @media (max-width: 767px) {
       .day-layout { display: block; }
 

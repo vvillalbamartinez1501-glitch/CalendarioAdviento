@@ -305,6 +305,10 @@ h1 {
 .patch-card::before { top: -8px; left: -8px; background: var(--teal); transform: rotate(-8deg); }
 .patch-card::after { right: -8px; bottom: -8px; background: var(--rose); transform: rotate(7deg); }
 
+.patch-card--playlist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.patch-card--playlist .music-panel { grid-column: 1 / -1; grid-row: 1; align-self: stretch; }
+.patch-card--playlist .note { grid-column: 1 / -1; grid-row: 2; }
+
 .note-kicker { margin: 0 0 6px; color: var(--ochre); font-size: .82rem; letter-spacing: .15em; text-transform: uppercase; }
 .patch-card h2 { margin: 0 0 9px; color: var(--ink); font-family: var(--display); font-size: clamp(1.25rem, 3vw, 1.75rem); font-weight: 400; }
 .dedication { margin: 0; color: var(--muted); font-size: 1.2rem; line-height: 1.55; }
@@ -322,7 +326,7 @@ h1 {
 .track-title { margin: 0; color: var(--ink); font-size: 1.35rem; font-weight: 600; }
 .track-artist { margin: 1px 0 14px; color: var(--muted); font-size: 1rem; font-style: italic; }
 
-.music-controls { display: flex; align-items: center; gap: 12px; }
+.music-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .play-button {
     display: inline-flex;
     min-width: 132px;
@@ -340,6 +344,63 @@ h1 {
 }
 
 .play-button:hover { border-color: var(--moon); background: rgba(7, 8, 12, .95); transform: translateY(-1px); }
+.next-track-button {
+    display: inline-flex;
+    min-height: 43px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 14px;
+    border: 1px solid rgba(74, 139, 124, .65);
+    border-radius: 999px;
+    color: var(--ink);
+    background: rgba(7, 8, 12, .65);
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease, transform .2s ease;
+}
+.next-track-button:hover { border-color: var(--teal); background: rgba(7, 8, 12, .95); transform: translateY(-1px); }
+.next-track-button[hidden] { display: none; }
+.playlist-status { margin: 11px 0 0; color: var(--muted); font-size: .9rem; font-style: italic; }
+.playlist-preview { margin-top: 12px; }
+.playlist-preview[hidden] { display: none; }
+.playlist-heading { margin: 0 0 6px; color: var(--moon-deep); font-size: .9rem; font-weight: 600; }
+.playlist-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    max-height: 190px;
+    gap: 5px;
+    margin: 0;
+    padding: 2px 5px 2px 2px;
+    overflow-y: auto;
+    list-style: none;
+    overscroll-behavior: contain;
+}
+.patch-card--playlist .playlist-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: none;
+    overflow: visible;
+}
+.track-option {
+    display: flex;
+    width: 100%;
+    min-height: 38px;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border: 1px solid rgba(193, 185, 173, .16);
+    border-radius: 4px 10px 4px 10px;
+    color: var(--ink);
+    background: rgba(7, 8, 12, .35);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease;
+}
+.track-option:hover, .track-option--current {
+    border-color: rgba(74, 139, 124, .78);
+    background: rgba(74, 139, 124, .2);
+}
+.track-option__number { color: var(--moon-deep); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.track-option__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .play-icon { color: var(--moon); font-family: Arial, sans-serif; font-size: .9rem; }
 .playing-status { color: var(--muted); font-size: .9rem; font-style: italic; }
 
@@ -370,7 +431,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--moon); outline-
     .tonearm { top: 4%; left: calc(100% - 74px); width: 88px; height: 132px; }
     .characters { bottom: 7%; left: 64%; width: 112%; max-height: 72%; }
     .patch-card { grid-template-columns: 1fr; gap: 18px; margin-top: -1px; }
+    .patch-card--playlist { grid-template-columns: 1fr; }
+    .patch-card--playlist .music-panel { grid-column: 1; }
+    .patch-card--playlist .note { grid-column: 1; }
     .music-panel { padding: 15px; }
+    .patch-card--playlist .playlist-list { grid-template-columns: 1fr; max-height: 190px; overflow-y: auto; }
 }
 
 @media (max-width: 390px) {

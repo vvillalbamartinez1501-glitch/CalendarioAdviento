@@ -1,6 +1,6 @@
 // Para simular una fecha, activa DEBUG_MODE y cambia DEBUG_DATE (YYYY-MM-DD).
 const DEBUG_MODE = false;
-const DEBUG_DATE = "2026-12-10";
+const DEBUG_DATE = "2026-12-25";
 const DEBUG_UNLOCK_ALL = false;
 const DEBUG_DAY_25 = false;
 const ORBIT_SPEED_MULTIPLIER = 0.5; // < 1 ralentiza las órbitas; > 1 las acelera
