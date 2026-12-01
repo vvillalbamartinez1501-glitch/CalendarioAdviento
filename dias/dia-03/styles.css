@@ -50,7 +50,6 @@
       pointer-events: none;
     }
 
-    /* [HUECO_IMAGEN_1_SALLY_LATERAL] Sustituye el src por la fotografía vertical definitiva. */
     .sally-portrait {
       position: absolute;
       inset: 0;

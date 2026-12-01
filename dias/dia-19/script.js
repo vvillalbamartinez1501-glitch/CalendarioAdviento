@@ -7,7 +7,7 @@
   const CAM_DIST = 4.0;
   const PIVOT_Y = 0.2;
   const NUM_HEARTS = 10;
-  const MESSAGE = "T'amo ♥"; // PERSONALIZAR TEXTO DEL RAMO AQUÍ
+  const MESSAGE = "T'amo ♥";
 
   const WHITE = [244, 248, 251, 254, 255, 231];
   const PINK = [125, 162, 168, 205, 211, 218, 225];

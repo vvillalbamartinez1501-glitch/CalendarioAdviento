@@ -2,8 +2,8 @@ export const LEVELS = [
   {
     id: 1,
     title: "Parriba pabajo",
-    esther: { x: 1, y: 2 },   // Empieza arriba a la izquierda
-    viktor: { x: 18, y: 10 }, // Empieza abajo a la derecha
+    esther: { x: 1, y: 2 },
+    viktor: { x: 18, y: 10 },
     grid: [
       "####################",
       "#......##..........#",

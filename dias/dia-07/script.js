@@ -13,34 +13,26 @@
     let frameHandle = 0;
     let snowCreated = false;
 
-    // ------------------------------------------------------------
-    // 1. EL MODELO 3D
-    //    El árbol es un cono. Cada carácter es un punto de su superficie
-    //    descrito por tres datos: altura (y), radio (r) y ángulo alrededor
-    //    del tronco. Girar el árbol = sumar lo mismo a todos los ángulos.
-    //    Unidades: el radio en "anchos de carácter", la altura en "filas".
-    // ------------------------------------------------------------
-    const HEIGHT = 26;        // filas de copa
-    const RADIUS = 16;        // radio de la base
-    const ROW_ASPECT = 1.9;   // una fila mide ~1.9 anchos de carácter
-    const TILT = 0.2;         // la cámara mira un poco desde arriba
-    const SPIN = 0.35;        // velocidad de giro (radianes por segundo)
+    const HEIGHT = 26;
+    const RADIUS = 16;
+    const ROW_ASPECT = 1.9;
+    const TILT = 0.2;
+    const SPIN = 0.35;
 
     const NEEDLES = ["*", "^", "+", "'", ".", "^"];
 
     const PALETTE = [
-      [255, 70, 90],    // rojo
-      [255, 180, 60],   // ámbar
-      [70, 170, 255],   // azul
-      [255, 110, 215],  // rosa
-      [255, 238, 200]   // blanco cálido
+      [255, 70, 90],
+      [255, 180, 60],
+      [70, 170, 255],
+      [255, 110, 215],
+      [255, 238, 200]
     ];
 
     const BAUBLE_COLORS = [[232, 58, 85], [242, 193, 78], [215, 227, 238], [180, 140, 255]];
     const TINSEL_DIM = [184, 146, 62];
     const TINSEL_BRIGHT = [255, 244, 194];
 
-    // Verde de las ramas según la profundidad: de detrás (oscuro) a delante (vivo).
     const NEEDLE_SHADES = Array.from({ length: 8 }, (_, i) => {
       const k = i / 7;
       return rgba(mix([24, 90, 66], [72, 230, 150], k), 0.3 + 0.7 * k);
@@ -54,14 +46,11 @@
       return `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${a.toFixed(2)})`;
     }
 
-    // Tres pisos de ramas: en cada piso el radio crece y al empezar el
-    // siguiente se recoge un poco. Eso dibuja las "faldas" del abeto.
     function radiusAt(y) {
       const progress = (y / HEIGHT) * 3 % 1;
       return RADIUS * (y / HEIGHT) * (0.78 + 0.22 * progress);
     }
 
-    // Ramas: anillos de caracteres apilados de la punta a la base.
     const needles = [];
     for (let y = 0.6; y < HEIGHT; y += 0.8) {
       const r = radiusAt(y);
@@ -77,8 +66,6 @@
       }
     }
 
-    // Recorre una espiral alrededor del cono y llama a onPoint
-    // cada "spacing" de cable (medido en 3D, no en pantalla).
     function walkSpiral(rowsPerTurn, startAngle, spacing, onPoint) {
       let length = 0;
       let nextAt = 0;
@@ -88,7 +75,7 @@
         const y = 0.8 + (a / (Math.PI * 2)) * rowsPerTurn;
         if (y >= HEIGHT - 0.3) break;
 
-        const r = radiusAt(y) + 0.3;   // un pelín por fuera de las ramas
+        const r = radiusAt(y) + 0.3;
         const angle = a + startAngle;
         const p = { x: r * Math.sin(angle), y: y * ROW_ASPECT, z: r * Math.cos(angle) };
 
@@ -101,7 +88,6 @@
       }
     }
 
-    // Cable de luces: cada bombilla sabe su número en el cable (index).
     const lights = [];
     walkSpiral(3.4, 0, 3.4, p => {
       const color = PALETTE[lights.length % PALETTE.length];
@@ -120,11 +106,9 @@
       });
     });
 
-    // Espumillón: otra espiral, más abierta, de "~" dorados.
     const tinsel = [];
     walkSpiral(6.5, 2.2, 0.9, p => tinsel.push({ ...p, kind: "tinsel", ch: "~" }));
 
-    // Bolas: puntos sueltos al azar.
     const baubles = Array.from({ length: 14 }, () => {
       const y = random(4, HEIGHT - 1.5);
       return {
@@ -139,19 +123,12 @@
 
     const drawables = [...needles, ...tinsel, ...baubles, ...lights];
 
-    // ------------------------------------------------------------
-    // 2. PROYECCIÓN: de 3D a la pantalla.
-    //    x = r·sen(ángulo)  → izquierda / derecha
-    //    z = r·cos(ángulo)  → hacia ti (+) o hacia el fondo (−)
-    //    La z baja un poco el punto en pantalla (cámara desde arriba):
-    //    por eso los anillos se ven como elipses y el cono "tiene volumen".
-    // ------------------------------------------------------------
     let cw, lh, cx, topY, cssW, cssH;
 
     function project(d, spin) {
       const a = d.angle + spin;
       d.z = d.r * Math.cos(a);
-      d.facing = Math.cos(a);   // 1 = de frente, 0 = en el borde, −1 = detrás
+      d.facing = Math.cos(a);
       d.X = cx + d.r * Math.sin(a) * cw;
       d.Y = topY + d.y * lh + d.z * cw * TILT;
     }
@@ -176,7 +153,6 @@
       canvas.style.width = `${cssW}px`;
       canvas.style.height = `${cssH}px`;
 
-      // Cambiar el tamaño del canvas borra su configuración: se vuelve a poner.
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.font = font;
       ctx.textAlign = "center";
@@ -186,10 +162,6 @@
       topY = lh * 3.2;
     }
 
-    // ------------------------------------------------------------
-    // 3. DIBUJO de cada fotograma: del fondo hacia delante,
-    //    para que lo cercano tape a lo lejano.
-    // ------------------------------------------------------------
     function glow(X, Y, radius, [r, g, b], alpha) {
       const gradient = ctx.createRadialGradient(X, Y, 0, X, Y, radius);
       gradient.addColorStop(0, `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${alpha.toFixed(2)})`);
@@ -199,20 +171,17 @@
     }
 
     function drawItem(d, t) {
-      const front = (d.facing + 1) / 2;   // 0 = detrás, 1 = delante
+      const front = (d.facing + 1) / 2;
 
       if (d.kind === "needle") {
         ctx.fillStyle = NEEDLE_SHADES[Math.round(front * 7)];
       } else if (d.kind === "tinsel") {
-        // Un destello que recorre la guirnalda hacia abajo.
         const behind = mod(t * 14 - d.length, 45);
         const shine = behind < 7 ? 1 - behind / 7 : 0;
         ctx.fillStyle = rgba(mix(TINSEL_DIM, TINSEL_BRIGHT, shine), 0.25 + 0.75 * front);
       } else if (d.kind === "bauble") {
         ctx.fillStyle = rgba(d.color, 0.3 + 0.7 * front);
       } else {
-        // Bombilla: apagada = cristal oscuro; encendida = color pleno.
-        // Las de detrás se ven más tenues, como en un árbol real.
         d.v = d.level * (0.3 + 0.7 * front);
         ctx.fillStyle = rgba(d.rgb.map(c => c * (0.22 + 0.78 * d.v)), 0.35 + 0.65 * front);
       }
@@ -236,8 +205,6 @@
       ctx.fillText("*", cx, Y);
     }
 
-    // Regalos de distintos tamaños, todos apoyados en el mismo suelo.
-    // [columna del centro, color, líneas de arriba abajo]
     const GROUND = HEIGHT + 2.8;
     const GIFTS = [
       [-11.5, "#7fc8ff", ["[++]"]],
@@ -250,8 +217,6 @@
       const groundY = topY + GROUND * lh;
 
       if (part === "trunk") {
-        // Sombra en el suelo: es lo que hace que el árbol y los regalos
-        // parezcan "apoyados" en vez de flotar.
         ctx.save();
         ctx.translate(cx, groundY + 0.4 * lh);
         ctx.scale(1, 0.12);
@@ -279,14 +244,12 @@
 
     function draw(t, spin) {
       ctx.clearRect(0, 0, cssW, cssH);
-      drawBase("trunk");   // el tronco va detrás de las ramas
+      drawBase("trunk");
 
       for (const d of drawables) project(d, spin);
       drawables.sort((a, b) => a.z - b.z);
       for (const d of drawables) drawItem(d, t);
 
-      // El brillo de las bombillas se suma a lo que hay debajo ("lighter"):
-      // así "ilumina" las ramas de alrededor.
       ctx.globalCompositeOperation = "lighter";
       for (const light of lights) {
         if (light.v > 0.08) glow(light.X, light.Y, lh * (0.5 + 1.3 * light.v), light.rgb, 0.45 * light.v);
@@ -297,12 +260,6 @@
       drawStar(t);
     }
 
-    // ------------------------------------------------------------
-    // 4. CONTROLADOR: cada modo es una función
-    //    (bombilla, tiempo) → brillo entre 0 y 1.
-    //    Las bombillas no deciden nada: obedecen al controlador,
-    //    que decide según su posición en el cable.
-    // ------------------------------------------------------------
     function hslToRgb(h, s, l) {
       const k = n => (n + h / 30) % 12;
       const a = s * Math.min(l, 1 - l);
@@ -314,13 +271,11 @@
       {
         id: "twinkle",
         label: "Twinkle",
-        // Cada bombilla se enciende y apaga a su aire.
         level: light => (light.twinkleOn ? 1 : 0.05)
       },
       {
         id: "chase",
         label: "Chase",
-        // Cometas que corren por el cable: la cabeza brilla y deja estela.
         level: (light, t) => {
           const behind = mod(t * 14 - light.index, 12);
           return behind < 4 ? (1 - behind / 4) ** 2 : 0.04;
@@ -329,7 +284,6 @@
       {
         id: "wave",
         label: "Wave",
-        // Una ola de luz que baja de la punta a la base.
         level: (light, t) => {
           const wave = 0.5 + 0.5 * Math.sin((light.y / HEIGHT * 2 - t * 0.6) * Math.PI * 2);
           return 0.04 + 0.96 * wave ** 3;
@@ -338,19 +292,16 @@
       {
         id: "flash",
         label: "Flash",
-        // Dos circuitos (pares e impares) que se turnan.
         level: (light, t) => (light.index % 2 === Math.floor(t * 1.8) % 2 ? 1 : 0.04)
       },
       {
         id: "fade",
         label: "Fade",
-        // Todo el árbol "respira" a la vez.
         level: (light, t) => 0.06 + 0.94 * (0.5 - 0.5 * Math.cos(t * 1.4)) ** 1.5
       },
       {
         id: "rainbow",
         label: "Rainbow",
-        // Los colores viajan por el cable.
         level: (light, t) => 0.85 + 0.15 * Math.sin(t * light.rate + light.phase),
         color: (light, t) => hslToRgb(mod(light.index * 14 - t * 120, 360), 1, 0.62)
       },
@@ -388,7 +339,6 @@
       return MODES[Math.floor(t / AUTO_SECONDS) % MODES.length];
     }
 
-    // En modo Auto, marca qué programa está sonando ahora.
     function markRunning(mode) {
       const id = selected === "auto" ? mode.id : null;
       if (id === runningId) return;
@@ -403,8 +353,6 @@
         light.twinkleAt = t + (light.twinkleOn ? random(0.4, 2.2) : random(0.08, 0.7));
       }
 
-      // Una bombilla de verdad no salta de 0 a 1: el filamento tarda
-      // un poco en calentarse y algo más en enfriarse.
       const target = mode.level(light, t);
       const tau = target > light.level ? 0.04 : 0.14;
       light.level += (target - light.level) * (1 - Math.exp(-dt / tau));
@@ -414,9 +362,6 @@
       for (let c = 0; c < 3; c++) light.rgb[c] += (targetColor[c] - light.rgb[c]) * k;
     }
 
-    // ------------------------------------------------------------
-    // 5. BUCLE: en cada fotograma, actualizar luces → girar → dibujar.
-    // ------------------------------------------------------------
     let clock = 0;
     let lastTime = null;
     let dragSpin = 0;
@@ -465,7 +410,6 @@
 
     motionButton.addEventListener("click", () => setPlaying(!playing));
 
-    // Arrastrar en horizontal gira el árbol a mano.
     canvas.addEventListener("pointerdown", e => {
       dragX = e.clientX;
       canvas.setPointerCapture(e.pointerId);
@@ -478,16 +422,12 @@
     canvas.addEventListener("pointerup", () => { dragX = null; });
     canvas.addEventListener("pointercancel", () => { dragX = null; });
 
-    // ------------------------------------------------------------
-    // 6. NIEVE con profundidad: lo cercano es más grande,
-    //    más brillante y cae más rápido.
-    // ------------------------------------------------------------
     function createSnow() {
       const back = document.querySelector(".snow.back");
       const front = document.querySelector(".snow.front");
 
       for (let i = 0; i < 70; i++) {
-        const depth = Math.random();   // 0 = lejos, 1 = muy cerca
+        const depth = Math.random();
         const flake = document.createElement("span");
         const duration = 16 - depth * 9;
 
@@ -504,9 +444,6 @@
       }
     }
 
-    // ------------------------------------------------------------
-    // ARRANQUE
-    // ------------------------------------------------------------
     resize();
     buildController();
     updateMotionButton();

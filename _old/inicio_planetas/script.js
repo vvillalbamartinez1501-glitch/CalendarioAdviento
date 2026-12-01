@@ -1,9 +1,6 @@
-// Cambia a false antes de entregar el calendario para respetar las fechas reales.
 const DEBUG_MODE = true;
 const OPENED_STORAGE_KEY = "nuestro-adviento-dias-abiertos";
 
-// Edita el url de un día si su carpeta tiene otro nombre (por ejemplo: "dia1/index.html").
-// La Lira cierra el día 24; el Sol aparece aparte como regalo especial del día 25.
 const CALENDAR_DAYS = [
   { day: 1, name: "La Luna", category: "Sistema Solar", type: "moon", x: 30, y: 33, url: "dias/dia-01/index.html" },
   { day: 2, name: "Mercurio", category: "Sistema Solar", type: "mercury", x: 15, y: 41, url: "dias/dia-02/index.html" },

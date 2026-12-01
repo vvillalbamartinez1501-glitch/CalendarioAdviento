@@ -1,7 +1,3 @@
-/* ==========================================================================
-   Día 1 · Sobre interactivo
-   Papelería artesanal, lacre 3D y una solapa con perspectiva real.
-   ========================================================================== */
 
 :root {
   --night-1: #0B1120;
@@ -18,12 +14,10 @@
   --serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
 
-  /* Tamaño del sobre: limitado también por la altura para dejar sitio a la carta al salir */
   --env-w: min(90vw, 460px, 62svh);
   --env-h: calc(var(--env-w) / 1.55);
   --seal: clamp(62px, calc(var(--env-w) * 0.19), 86px);
 
-  /* Valores controlados por JS */
   --flap-angle: 0deg;
   --flap-light: 1;
   --seal-dx: 0px;
@@ -65,7 +59,6 @@ body {
   white-space: nowrap;
 }
 
-/* ---------- Navegación ---------- */
 
 .back-link {
   position: fixed;
@@ -92,7 +85,6 @@ body {
   outline: none;
 }
 
-/* ---------- Atmósfera ---------- */
 
 .spotlight {
   position: fixed;
@@ -143,7 +135,6 @@ body {
   transition: opacity 900ms ease;
 }
 
-/* ---------- Escena ---------- */
 
 .scene {
   position: relative;
@@ -153,7 +144,6 @@ body {
   align-items: center;
   justify-content: flex-end;
   min-height: 100svh;
-  /* Hueco superior para que la solapa abierta y la carta tengan espacio */
   padding: calc(var(--env-h) * 1.05 + 48px) 16px max(9svh, 40px);
   gap: clamp(22px, 4svh, 36px);
 }
@@ -207,7 +197,6 @@ body.help-strong .hint {
   text-shadow: 0 0 14px rgba(226, 182, 84, 0.55);
 }
 
-/* ---------- Sobre ---------- */
 
 .envelope {
   position: relative;
@@ -226,7 +215,6 @@ body.help-strong .hint {
   outline-offset: 10px;
 }
 
-/* Sombra sobre la mesa */
 .envelope::before {
   content: "";
   position: absolute;
@@ -270,7 +258,6 @@ body.help-strong .hint {
 .env-front { z-index: 4; }
 .env-front > svg { overflow: visible; }
 
-/* Leve viñeteado y bordes sombreados del papel */
 .env-front::after {
   content: "";
   position: absolute;
@@ -298,7 +285,6 @@ body.help-strong .hint {
   display: block;
   width: 100%;
   height: auto;
-  /* Tinta irregular del matasellos */
   mask-image: radial-gradient(120% 100% at 30% 40%, #000 55%, rgba(0, 0, 0, .55) 80%, rgba(0, 0, 0, .25) 100%);
   -webkit-mask-image: radial-gradient(120% 100% at 30% 40%, #000 55%, rgba(0, 0, 0, .55) 80%, rgba(0, 0, 0, .25) 100%);
 }
@@ -326,7 +312,6 @@ body.help-strong .hint {
   background: linear-gradient(90deg, rgba(72, 50, 28, .35), rgba(72, 50, 28, 0));
 }
 
-/* ---------- Solapa ---------- */
 
 .flap {
   z-index: 5;
@@ -349,7 +334,6 @@ body.help-strong .hint {
   filter: brightness(calc(0.82 + (1 - var(--flap-light)) * 0.4));
 }
 
-/* ---------- Carta ---------- */
 
 .letter {
   position: absolute;
@@ -418,7 +402,6 @@ body.help-strong .hint {
   opacity: .75;
 }
 
-/* ---------- Sello de lacre ---------- */
 
 .seal {
   position: absolute;
@@ -433,7 +416,6 @@ body.help-strong .hint {
   transform: translate3d(calc(var(--seal-dx) + var(--seal-shake)), 0, 0) rotate(var(--seal-tilt));
 }
 .seal:active { cursor: grabbing; }
-/* Área táctil ampliada alrededor del lacre */
 .seal::before { content: ""; position: absolute; inset: -18px; border-radius: 50%; }
 .seal.is-returning { transition: transform 620ms cubic-bezier(.34, 1.7, .5, 1); }
 .seal.is-returning .seal__crack path { transition: stroke-dashoffset 500ms ease, opacity 500ms ease; }
@@ -456,7 +438,6 @@ body.help-strong .hint {
 .seal.is-broken .seal__crack { opacity: 0; transition: opacity 200ms ease; }
 .seal.is-gone { display: none; }
 
-/* Cuerpo de cera: forma orgánica irregular */
 .seal__body {
   position: absolute;
   inset: 0;
@@ -471,7 +452,6 @@ body.help-strong .hint {
     0 3px 4px rgba(40, 6, 6, .55),
     0 8px 14px -4px rgba(0, 0, 0, .5);
 }
-/* Anillo en relieve donde presionó el sello */
 .seal__rim {
   position: absolute;
   inset: 17%;
@@ -490,7 +470,6 @@ body.help-strong .hint {
   height: 38%;
   filter: drop-shadow(0 1px 0 rgba(60, 0, 0, .7)) drop-shadow(0 -0.5px 0 rgba(255, 220, 160, .4));
 }
-/* Gotas de cera desbordada */
 .seal__drip {
   position: absolute;
   border-radius: 50%;
@@ -525,7 +504,6 @@ body.help-strong .hint {
   stroke-width: 1.6;
 }
 
-/* ---------- Guías de gesto ---------- */
 
 .guide {
   position: absolute;
@@ -549,7 +527,6 @@ body.is-ready .guide { opacity: .9; }
 body.is-dragging .guide,
 body[data-step="done"] .guide { opacity: 0; }
 
-/* Paso 1: horizontal bajo el sello */
 body[data-step="1"] .guide {
   left: 50%;
   top: calc(57.5% + var(--seal) * .72);
@@ -567,7 +544,6 @@ body[data-step="1"] .guide__track {
 }
 body[data-step="1"] .guide__finger { top: 0; animation: swipe-x 2.2s ease-in-out infinite; }
 
-/* Pasos 2 y 3: vertical hacia arriba */
 body[data-step="2"] .guide,
 body[data-step="3"] .guide {
   left: 50%;
@@ -618,7 +594,6 @@ body[data-step="3"] .guide__finger { left: 0; animation: swipe-y 2.2s ease-in-ou
   100% { top: 8%; opacity: 0; transform: scale(.6); }
 }
 
-/* Ayuda reforzada (doble clic o inactividad) */
 body.help-strong .guide { opacity: 1; }
 body.help-strong .guide__track { filter: brightness(1.35) drop-shadow(0 0 4px rgba(255, 210, 130, .9)); }
 body.help-strong .guide__finger {
@@ -647,7 +622,6 @@ body.help-strong[data-step="3"] .letter:not(.is-animating) { animation: nudge-le
   30% { transform: translateY(-12%); }
 }
 
-/* ---------- Final: la carta al frente ---------- */
 
 body[data-step="done"] .env-back,
 body[data-step="done"] .env-front,
@@ -665,7 +639,6 @@ body[data-step="done"] .letter {
   box-shadow: 0 30px 80px rgba(10, 6, 2, .55), 0 0 60px rgba(255, 220, 160, .25), inset 0 0 22px rgba(160, 120, 60, .22);
 }
 
-/* ---------- Ajustes responsive ---------- */
 
 @media (max-width: 480px) {
   .back-link { font-size: .9rem; padding: 7px 12px; }

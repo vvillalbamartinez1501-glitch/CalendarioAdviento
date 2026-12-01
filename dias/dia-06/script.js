@@ -1,4 +1,3 @@
-// EDITAR TEXTO DE LOS ESPÍRITUS AQUÍ: nombre, rareza, nivel, imagen, dedicatoria y bonificación.
 const SPIRITS = {
   "ghost-cat": {
     nombre: "ESPÍRITU GATO FANTASMA",
