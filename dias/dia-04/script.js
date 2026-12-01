@@ -1,4 +1,4 @@
-const LINK_VER_JOJOS = "https://www.netflix.com/browse?jbv=82116553"; // PEGA AQUÍ EL ENLACE DIRECTO PARA VER JOJOS
+const LINK_VER_JOJOS = "https://www.netflix.com/browse?jbv=82116553";
 
 const MAX_POPUPS = 22;
 const INITIAL_POPUPS = 5;

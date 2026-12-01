@@ -90,8 +90,6 @@ function processInstagramEmbed() {
   }
 }
 
-// AJUSTAR HORA EXACTA DEL PRIMER BESO AQUÍ
-// La hora de inicio está configurada actualmente a las 00:00 hora local.
 updateClock();
 window.setInterval(updateClock, 1000);
 createAmbientParticles();

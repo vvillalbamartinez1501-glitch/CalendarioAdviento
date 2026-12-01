@@ -1,5 +1,4 @@
 const PHOTO_SRC = "../../assets/images/nosotros02.jpg";
-// Si la foto tiene otra extension, cambia PHOTO_SRC por nosotros02.png o nosotros02.webp.
 
 const tray = document.querySelector("#piece-tray");
 const boardStage = document.querySelector("#board-stage");

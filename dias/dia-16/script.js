@@ -1,4 +1,3 @@
-// Activa este modo para copiar coordenadas SVG y porcentuales al pulsar sobre la escena.
 const DEBUG_COORDS = false;
 
 const SCENE_WIDTH = 1672;

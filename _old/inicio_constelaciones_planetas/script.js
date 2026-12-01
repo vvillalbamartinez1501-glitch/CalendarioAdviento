@@ -1,6 +1,6 @@
-const DEBUG_UNLOCK_ALL = true; // true = desbloquea las 24 constelaciones como disponibles
-const DEBUG_DAY_25 = true;     // true = agranda el Sol y lo activa como Día 25 disponible
-const ORBIT_SPEED_MULTIPLIER = 0.5; // < 1 ralentiza las órbitas; > 1 las acelera
+const DEBUG_UNLOCK_ALL = true;
+const DEBUG_DAY_25 = true;
+const ORBIT_SPEED_MULTIPLIER = 0.5;
 
 const OPENED_STORAGE_KEY = "nuestro-adviento-dias-abiertos";
 const SVG_NS = "http://www.w3.org/2000/svg";

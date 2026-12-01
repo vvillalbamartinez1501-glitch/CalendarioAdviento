@@ -15,7 +15,6 @@
   <script src="sobre.js" defer></script>
 </head>
 <body data-step="1">
-  <!-- Filtros SVG compartidos: grano de papel y sombras -->
   <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
     <defs>
       <filter id="paper-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -83,13 +82,11 @@
     <div id="envelope" class="envelope" tabindex="0" role="application"
          aria-label="Sobre cerrado con lacre. Arrastra para abrirlo o pulsa Intro para avanzar.">
 
-      <!-- Interior trasero del sobre -->
       <svg class="env-back" viewBox="0 0 310 200" preserveAspectRatio="none" aria-hidden="true">
         <rect x="0" y="0" width="310" height="200" rx="3" fill="url(#g-back)" filter="url(#paper-grain)"/>
         <path d="M0 0 L155 112 L310 0" fill="none" stroke="#9c855f" stroke-opacity=".35" stroke-width=".8"/>
       </svg>
 
-      <!-- Carta de pergamino dentro del bolsillo -->
       <div id="letter-preview" class="letter" aria-hidden="true">
         <div class="letter__inner">
           <p class="letter__kicker">1 de diciembre</p>
@@ -104,7 +101,6 @@
         </div>
       </div>
 
-      <!-- Bolsillo frontal: solapas laterales e inferior -->
       <div class="env-front">
         <svg viewBox="0 0 310 200" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 0 L158 114 L0 200 Z" fill="url(#g-side-l)" filter="url(#paper-grain)"/>
@@ -133,7 +129,6 @@
         <p class="addressee">Para ti<span>…</span></p>
       </div>
 
-      <!-- Solapa superior con rotación 3D -->
       <div id="flap" class="flap">
         <svg class="flap__face flap__face--front" viewBox="0 0 310 200" preserveAspectRatio="none" aria-hidden="true">
           <g filter="url(#flap-shadow)">
@@ -146,7 +141,6 @@
         </svg>
       </div>
 
-      <!-- Sello de lacre -->
       <div id="wax-seal" class="seal" aria-hidden="true">
         <div class="seal__half seal__half--left"><div class="seal__art"></div></div>
         <div class="seal__half seal__half--right"><div class="seal__art"></div></div>
@@ -156,7 +150,6 @@
         </svg>
       </div>
 
-      <!-- Guías de gesto -->
       <div class="guide" aria-hidden="true">
         <span class="guide__track"></span>
         <span class="guide__finger"></span>
@@ -166,7 +159,6 @@
     <p id="hint" class="hint" aria-live="polite">Desliza el sello de lado a lado para romper el lacre</p>
   </main>
 
-  <!-- Plantilla del grabado del lacre (se clona en cada mitad) -->
   <template id="seal-art-template">
     <span class="seal__drip seal__drip--a"></span>
     <span class="seal__drip seal__drip--b"></span>

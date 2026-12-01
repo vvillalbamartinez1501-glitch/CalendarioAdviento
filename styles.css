@@ -42,7 +42,6 @@ a { color: inherit; }
 
 :focus-visible { outline: 2px solid rgba(137, 220, 255, .8); outline-offset: 4px; border-radius: 6px; }
 
-/* ---------- Fondo: estrellas, Vía Láctea y nebulosas ---------- */
 .starfield {
   position: fixed;
   z-index: -1;
@@ -60,7 +59,6 @@ a { color: inherit; }
   will-change: transform;
 }
 
-/* Vía Láctea en diagonal */
 .starfield::before {
   background:
     radial-gradient(ellipse 34% 7% at 50% 50%, rgba(200, 215, 255, .085), transparent 70%),
@@ -71,7 +69,6 @@ a { color: inherit; }
   transform: translate3d(0, var(--parallax-y, 0), 0) rotate(-24deg);
 }
 
-/* Nebulosas de color */
 .starfield::after {
   background:
     radial-gradient(circle at 14% 22%, rgba(120, 70, 200, .11), transparent 22%),
@@ -88,11 +85,9 @@ a { color: inherit; }
   will-change: transform;
 }
 
-/* Las estrellas sueltas que crea script.js las sustituye el lienzo de titileo (más barato) */
 .ambient-star { display: none; }
 
 
-/* ---------- Cabecera de cristal fija ---------- */
 .page-header {
   position: sticky;
   z-index: 30;
@@ -211,7 +206,6 @@ a { color: inherit; }
 
 .progress__reset:hover { color: #c9ecff; text-shadow: 0 0 10px rgba(127, 220, 255, .6); }
 
-/* ---------- Introducción ---------- */
 .intro {
   position: relative;
   display: flex;
@@ -323,7 +317,6 @@ a { color: inherit; }
 .scroll-link:hover { border-color: rgba(127, 220, 255, .5); color: #e2f6ff; background: rgba(127, 220, 255, .07); box-shadow: 0 0 24px rgba(127, 220, 255, .2); }
 .scroll-link span { display: inline-block; margin-left: 8px; color: #9ee5ff; animation: drift 1.7s ease-in-out infinite; }
 
-/* ---------- Separadores de horizonte ---------- */
 .sky-section::before,
 .solar-section::after {
   position: absolute;
@@ -338,7 +331,6 @@ a { color: inherit; }
   pointer-events: none;
 }
 
-/* ---------- Bóveda celeste ---------- */
 .sky-section { position: relative; padding: 52px 0 78px; }
 .section-title, .solar-section__intro { width: min(1200px, calc(100% - 64px)); margin: 0 auto 28px; }
 .section-title { text-align: center; }
@@ -411,7 +403,6 @@ a { color: inherit; }
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 8%, #000 90%, transparent);
 }
 
-/* Bordes graduados como un atlas estelar */
 .celestial-map::after {
   inset: 3% 3.5%;
   border: 1px solid rgba(148, 193, 241, .08);
@@ -478,7 +469,6 @@ a { color: inherit; }
 .horizon--south { bottom: 11%; }
 .constellation-nodes { position: absolute; inset: 0; }
 
-/* ---------- Nodos de constelación ---------- */
 .constellation-node {
   position: absolute;
   z-index: 1;
@@ -497,7 +487,6 @@ a { color: inherit; }
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Halo de fondo */
 .constellation-node::before {
   position: absolute;
   z-index: -1;
@@ -514,7 +503,6 @@ a { color: inherit; }
   pointer-events: none;
 }
 
-/* Tarjeta de cristal bajo el nombre */
 .constellation-node::after {
   position: absolute;
   z-index: -1;
@@ -555,7 +543,6 @@ a { color: inherit; }
 .constellation-node:hover .constellation-line,
 .constellation-node:focus-visible .constellation-line { opacity: 1; stroke-width: 1.5; }
 
-/* El brillo de cada estrella lo dan los halos (sin filtros SVG, que son caros de repintar) */
 .constellation-halo { fill: rgba(160, 225, 255, .2); opacity: .75; }
 .constellation-halo--bright { fill: rgba(220, 240, 255, .26); }
 
@@ -580,7 +567,6 @@ a { color: inherit; }
 .day-name { color: #eef4ff; font-size: .8rem; font-weight: 600; line-height: 1.15; text-shadow: 0 1px 12px rgba(0, 0, 0, .9), 0 0 2px rgba(0, 0, 0, .8); }
 .day-state { color: #91a0bc; font-size: .62rem; font-weight: 600; letter-spacing: .05em; }
 
-/* Bloqueado: azul noche tenue */
 .constellation-node--locked { opacity: .5; filter: saturate(.55) brightness(.85); }
 .constellation-node--locked:hover { opacity: .75; }
 .constellation-node--locked .constellation-line { stroke: #4f6796; opacity: .7; }
@@ -591,7 +577,6 @@ a { color: inherit; }
 .constellation-node--locked .day-name { color: #9fb0cf; }
 .constellation-node--locked .day-state { color: #7f8fb0; }
 
-/* Nuevo: anillo que late */
 .constellation-node--new::before {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
@@ -627,7 +612,6 @@ a { color: inherit; }
   pointer-events: none;
 }
 
-/* Abierto: dorado cálido */
 .constellation-node--opened::before {
   opacity: .9;
   transform: translate(-50%, -50%) scale(1);
@@ -641,7 +625,6 @@ a { color: inherit; }
 .constellation-node--opened .day-number, .constellation-node--opened .day-name, .constellation-node--opened .day-state { color: var(--gold-soft); }
 .constellation-node--opened .day-name { text-shadow: 0 0 14px rgba(250, 204, 21, .35), 0 1px 10px rgba(0, 0, 0, .9); }
 
-/* Animaciones en pausa cuando la sección no está en pantalla */
 .celestial-map.is-offscreen *,
 .celestial-map.is-offscreen *::before,
 .solar-system.is-offscreen *,
@@ -653,7 +636,6 @@ a { color: inherit; }
 .map-hint { margin: 16px auto 0; color: #7184a8; font-size: .7rem; letter-spacing: .06em; text-align: center; }
 .map-hint span { display: inline-block; padding-right: 6px; color: #92cbe6; font-size: .9rem; animation: hintSlide 2.6s ease-in-out infinite; }
 
-/* Rastro de luz */
 .trail-spark {
   position: absolute;
   z-index: 0;
@@ -667,7 +649,6 @@ a { color: inherit; }
   animation: sparkFade .9s ease-out forwards;
 }
 
-/* ---------- Sistema solar ---------- */
 .solar-section {
   position: relative;
   padding: 80px 0 56px;
@@ -698,7 +679,6 @@ a { color: inherit; }
   overflow: hidden;
 }
 
-/* Nebulosa de fondo */
 .solar-system::before {
   position: absolute;
   z-index: 0;
@@ -712,7 +692,6 @@ a { color: inherit; }
   pointer-events: none;
 }
 
-/* Viñeta */
 .solar-system::after {
   position: absolute;
   z-index: 4;
@@ -746,7 +725,6 @@ a { color: inherit; }
   animation: planetOrbit var(--orbit-duration) linear infinite;
 }
 
-/* Sol: decorativo y del Día 25 comparten superficie */
 .solar-sun-decoration,
 .day25-sun__disc {
   border: 1px solid rgba(255, 214, 120, .5);
@@ -770,7 +748,6 @@ a { color: inherit; }
   transform: translate(-50%, -50%);
 }
 
-/* Granulación de la superficie */
 .solar-sun-decoration::before,
 .day25-sun__disc::before {
   position: absolute;
@@ -791,7 +768,6 @@ a { color: inherit; }
   animation: sunSurface 40s linear infinite;
 }
 
-/* Corona con rayos */
 .solar-sun-decoration::after,
 .day25-sun__disc::after {
   position: absolute;
@@ -871,7 +847,6 @@ a { color: inherit; }
 .day25-sun--opened .day-state { color: #fff0a0; }
 .day25-sun:focus-visible { outline: 2px solid #fff; outline-offset: 7px; border-radius: 50%; }
 
-/* ---------- Planetas ---------- */
 .planet {
   position: absolute;
   top: 50%;
@@ -894,7 +869,6 @@ a { color: inherit; }
   box-shadow: 0 0 calc(var(--planet-size) * .55) var(--planet-glow, transparent);
 }
 
-/* Detalles (nubes, casquetes) */
 .planet i::before {
   position: absolute;
   inset: 0;
@@ -903,7 +877,6 @@ a { color: inherit; }
   background: var(--planet-detail, none);
 }
 
-/* Atmósfera */
 .planet i::after {
   position: absolute;
   z-index: 2;
@@ -914,7 +887,6 @@ a { color: inherit; }
   opacity: .8;
 }
 
-/* Terminador orientado al Sol (--light se calcula en effects.js) */
 .planet__shade {
   position: absolute;
   z-index: 1;
@@ -929,8 +901,6 @@ a { color: inherit; }
   transition: transform .14s linear;
 }
 
-/* Texturas que giran sobre su eje */
-/* Textura que gira sobre su eje: se desplaza con transform (GPU), sin repintar */
 .planet--earth i,
 .planet--mars i,
 .planet--jupiter i { background: var(--planet-base); }
@@ -948,7 +918,6 @@ a { color: inherit; }
   will-change: transform;
 }
 
-/* Casquetes polares de Marte: fijos sobre la superficie que gira */
 .planet--mars i::after { background: var(--planet-detail); }
 
 .planet--mercury {
@@ -1049,7 +1018,6 @@ a { color: inherit; }
   --planet-atmo: rgba(220, 200, 255, .25);
 }
 
-/* Anillos */
 .planet__ring {
   position: absolute;
   top: 50%;
@@ -1085,7 +1053,6 @@ a { color: inherit; }
 .planet__ring--back { z-index: 0; }
 .planet__ring--front { z-index: 2; clip-path: inset(50% 0 0 0); }
 
-/* Luna */
 .planet__moon-orbit {
   position: absolute;
   z-index: 3;
@@ -1111,7 +1078,6 @@ a { color: inherit; }
   box-shadow: 0 0 4px rgba(220, 230, 240, .6);
 }
 
-/* ---------- Pie de página ---------- */
 .page-footer {
   position: relative;
   display: grid;
@@ -1153,7 +1119,6 @@ a { color: inherit; }
 
 .page-footer p { margin: 18px 0 0; background: linear-gradient(90deg, #8ea0c4, #dce6ff, #8ea0c4); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-/* ---------- Diálogo ---------- */
 .lock-dialog {
   width: min(420px, calc(100% - 32px));
   padding: 0;
@@ -1261,14 +1226,12 @@ a { color: inherit; }
 
 .dialog-button:hover { background: linear-gradient(180deg, rgba(100, 190, 240, .4), rgba(70, 140, 200, .22)); box-shadow: 0 0 26px rgba(127, 220, 255, .35), inset 0 1px 0 rgba(255, 255, 255, .18); transform: translateY(-1px); }
 
-/* ---------- Apariciones al hacer scroll ---------- */
 html.fx [data-reveal] {
   transition: opacity .9s ease var(--reveal-delay, 0s), transform 1s var(--ease-out) var(--reveal-delay, 0s), filter .9s ease var(--reveal-delay, 0s);
 }
 
 html.fx [data-reveal]:not(.is-revealed) { opacity: 0; transform: translateY(22px); }
 
-/* ---------- Animaciones ---------- */
 @keyframes pulseGlow { 0%, 100% { opacity: .72; } 50% { opacity: 1; } }
 @keyframes coronaPulse { 0%, 100% { opacity: .8; } 50% { opacity: 1; } }
 @keyframes planetOrbit { to { offset-distance: calc(var(--orbit-start) + 100%); } }
@@ -1291,7 +1254,6 @@ html.fx [data-reveal]:not(.is-revealed) { opacity: 0; transform: translateY(22px
 @keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lockWiggle { 0%, 82%, 100% { transform: rotate(0); } 86% { transform: rotate(-9deg); } 90% { transform: rotate(8deg); } 94% { transform: rotate(-5deg); } 97% { transform: rotate(3deg); } }
 
-/* ---------- Móvil ---------- */
 @media (max-width: 700px) {
   .page-header { width: calc(100% - 32px); min-height: 66px; }
   .brand { gap: 7px; font-size: .6rem; letter-spacing: .08em; }
