@@ -26,7 +26,7 @@ const NTFY_TOPIC = "adviento-esther-viktor-2026-x9k2";
     }
 
     const pageData = getPageData();
-    const isDayPage = /^\/dias\/dia-\d{2}(?:\/|$)/.test(pageData.path);
+    const isDayPage = /(?:^|\/)dias\/dia-\d{2}(?:\/|$)/.test(pageData.path);
     const safeTitle = document.title
       .normalize("NFKD")
       .replace(/[\u0300-\u036f]/g, "")
