@@ -11,6 +11,7 @@ const NTFY_TOPIC = "adviento-esther-viktor-2026-x9k2";
     return {
       page: document.title,
       path: window.location.pathname,
+      referrer: document.referrer || "Acceso directo",
       time: new Date().toLocaleString("es-ES", {
         dateStyle: "full",
         timeStyle: "medium",
@@ -27,14 +28,15 @@ const NTFY_TOPIC = "adviento-esther-viktor-2026-x9k2";
 
     const pageData = getPageData();
     const isDayPage = /(?:^|\/)dias\/dia-\d{2}(?:\/|$)/.test(pageData.path);
-    const safeTitle = document.title
+    const safeTitle = pageData.page
       .normalize("NFKD")
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/[^\x20-\x7E]/g, "")
       .slice(0, 180);
     const body = [
-      `Página: ${pageData.page}`,
+      `Página: ${pageData.page || "Calendario de Adviento"}`,
       `Ruta: ${pageData.path}`,
+      `Origen: ${pageData.referrer}`,
       `Hora: ${pageData.time}`,
       `Navegación: ${pageData.navigation}`,
     ].join("\n");
