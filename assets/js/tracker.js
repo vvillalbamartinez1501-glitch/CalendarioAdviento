@@ -40,7 +40,7 @@ const NTFY_TOPIC = "adviento-esther-viktor-2026-x9k2";
     ].join("\n");
 
     try {
-      const response = await fetch(`https://ntfy.sh/${encodeURIComponent(NTFY_TOPIC)}`, {
+        const response = await fetch(`https://adviento-notify.vvillalbamartinez1501.workers.dev/${encodeURIComponent(NTFY_TOPIC)}`, {
         method: "POST",
         keepalive: true,
         headers: {
